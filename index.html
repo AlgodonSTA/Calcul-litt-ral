@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier calcul littéral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan : grille à une colonne centrée (max 960 px). Bleu des documents du cours = repère visuel ; une couleur par écriture : canonique bleu, développée orange, factorisée vert. */
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --ink:#142235; --muted:#566678; --line:#d3dce7;
+  --blue:#156082; --blue-soft:#e6f0f7; --green:#23764a; --green-soft:#e5f4ec;
+  --orange:#b85a00; --orange-soft:#fdf0e0; --red:#b3261e; --red-soft:#fbe9e7;
+  --c-canon:#156082; --c-dev:#e07b00; --c-fact:#2e8b57; --grid:#e3e9f0; --axis:#3a4b5e;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-math:"STIX Two Text","Times New Roman",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1823; --surface:#152433; --ink:#e7eef6; --muted:#9db0c4; --line:#2a3f56;
+  --blue:#6cc0e6; --blue-soft:#17354a; --green:#62c791; --green-soft:#153a2a;
+  --orange:#f2a24f; --orange-soft:#3b2a14; --red:#ff8f84; --red-soft:#40201d;
+  --c-canon:#6cc0e6; --c-dev:#f2a24f; --c-fact:#62c791; --grid:#22364b; --axis:#b8c7d8; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1823; --surface:#152433; --ink:#e7eef6; --muted:#9db0c4; --line:#2a3f56;
+  --blue:#6cc0e6; --blue-soft:#17354a; --green:#62c791; --green-soft:#153a2a;
+  --orange:#f2a24f; --orange-soft:#3b2a14; --red:#ff8f84; --red-soft:#40201d;
+  --c-canon:#6cc0e6; --c-dev:#f2a24f; --c-fact:#62c791; --grid:#22364b; --axis:#b8c7d8; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--font-body)}
+i{font-family:var(--font-math);font-style:italic}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+.math{font-family:var(--font-math);font-size:1.12em;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.top h1{font-size:1.7rem;color:var(--blue)}
+.top .sub{color:var(--muted);font-size:.95rem;margin-top:2px}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.me label{font-weight:700}
+.me input{width:5.2rem;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chip{font-family:var(--font-math);font-size:1.1rem;background:var(--blue-soft);color:var(--blue);padding:3px 10px;border-radius:999px;font-weight:600}
+.banner{background:var(--orange-soft);border:1px solid var(--orange);color:var(--ink);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.banner b{color:var(--orange)}
+.err{color:var(--red);font-weight:700;margin:6px 0 0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);padding:7px 14px;font-weight:700}
+button.ghost{background:transparent;color:var(--blue);font-weight:400}
+button:focus-visible,input:focus-visible,select:focus-visible,[role=tab]:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+</style>
+<header class="top">
+  <div>
+    <h1>Atelier calcul littéral</h1>
+    <div class="sub">DNS de Seconde : ta fonction, ton graphique, tes vérifications</div>
+  </div>
+  <div class="me">
+    <label for="num">Mon numéro de liste</label>
+    <input id="num" type="number" min="1" max="40" step="1" inputmode="numeric">
+    <button id="num-ok" class="primary" type="button">Valider</button>
+    <span id="chip" class="chip" aria-live="polite"></span>
+  </div>
+</header>
+<p id="num-err" class="err" role="alert" hidden></p>
+<div id="banner" class="banner" hidden><b>Exemple.</b> Tu vois la fonction du numéro 6. Entre ton numéro de liste en haut pour obtenir la tienne.</div>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tabs [role=tab]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;padding:10px 14px;font-weight:700;margin-bottom:-2px}
+.tabs [role=tab][aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1.2rem;color:var(--blue);margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 12px}
+</style>
+<nav class="tabs" role="tablist" aria-label="Rubriques">
+  <button role="tab" id="t-fonction" aria-controls="p-fonction" aria-selected="true">1. Ma fonction</button>
+  <button role="tab" id="t-testeur" aria-controls="p-testeur" aria-selected="false" tabindex="-1">2. Testeur d'égalité</button>
+  <button role="tab" id="t-forme" aria-controls="p-forme" aria-selected="false" tabindex="-1">3. Quelle écriture ?</button>
+  <button role="tab" id="t-solutions" aria-controls="p-solutions" aria-selected="false" tabindex="-1">4. Mes solutions</button>
+</nav>
+
+<!-- ===================== 1. MA FONCTION ===================== -->
+<style>
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.forms{grid-template-columns:1fr}}
+.form{border:1px solid var(--line);border-top-width:5px;border-radius:10px;padding:12px;background:var(--bg)}
+.form.canon{border-top-color:var(--c-canon)} .form.dev{border-top-color:var(--c-dev)} .form.fact{border-top-color:var(--c-fact)}
+.form .name{font-weight:700;font-size:.95rem}
+.form.canon .name{color:var(--c-canon)} .form.dev .name{color:var(--c-dev)} .form.fact .name{color:var(--c-fact)}
+.form .expr{font-family:var(--font-math);font-size:1.3rem;margin:6px 0;overflow-x:auto}
+.form .gen{color:var(--muted);font-family:var(--font-math);font-size:.95rem}
+.form .see{font-size:.92rem;margin-top:6px}
+.plotbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0 8px}
+.plotbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--blue);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--blue);padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.plotwrap{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+canvas#plot{display:block;width:100%;height:400px}
+.note{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 6px}
+.slider input[type=range]{flex:1 1 220px;accent-color:var(--blue);min-height:32px}
+.xval{font-family:var(--font-math);font-size:1.2rem;min-width:5rem}
+table.ev{border-collapse:collapse;width:100%;font-size:.98rem}
+table.ev th,table.ev td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ev th{background:var(--blue-soft);color:var(--blue)}
+table.ev td .math{display:inline-block}
+.res{font-weight:700}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section id="p-fonction" role="tabpanel" aria-labelledby="t-fonction">
+  <div class="card">
+    <h2>Les trois écritures de ma fonction</h2>
+    <p class="lead">C'est toujours la même fonction, écrite de trois façons. Chaque écriture te donne tout de suite une information différente.</p>
+    <div class="forms" id="forms"></div>
+  </div>
+  <div class="card">
+    <h2>Ma courbe</h2>
+    <p class="lead">Trace la fonction, repère les points remarquables, puis relie-les aux trois écritures.</p>
+    <div class="plotbar">
+      <span class="seg" role="group" aria-label="Fenêtre">
+        <button type="button" id="v-full" aria-pressed="true">Vue complète</button>
+        <button type="button" id="v-vertex" aria-pressed="false">Vue sur le creux</button>
+      </span>
+      <label><input type="checkbox" id="o-three" checked> Trois courbes</label>
+      <label><input type="checkbox" id="o-zeros" checked> Zéros</label>
+      <label><input type="checkbox" id="o-vertex" checked> Point le plus bas</label>
+      <label><input type="checkbox" id="o-y" checked> Ordonnée à l'origine</label>
+      <label><input type="checkbox" id="o-ortho"> Repère orthonormé</label>
+    </div>
+    <div class="plotwrap"><canvas id="plot" role="img" aria-label="Courbe de la fonction"></canvas></div>
+    <p class="note" id="plot-desc"></p>
+    <p class="note" id="plot-warn"></p>
+  </div>
+  <div class="card">
+    <h2>Même valeur, trois calculs</h2>
+    <p class="lead">Choisis une valeur de x : chaque écriture donne le même résultat. Regarde laquelle demande le moins de calculs.</p>
+    <div class="slider">
+      <label for="xs" style="font-weight:700">x =</label>
+      <input type="range" id="xs" min="0" max="20" step="1" value="5" aria-describedby="xs-out">
+      <output id="xs-out" class="xval"></output>
+    </div>
+    <div style="overflow-x:auto"><table class="ev" id="ev"></table></div>
+  </div>
+</section>
+
+<!-- ===================== 2. TESTEUR ===================== -->
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.pair{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field input[type=text]{width:100%;font:1.1rem var(--font-math);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.presets button{padding:5px 10px;font-size:.92rem}
+select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.verdict{border-radius:10px;padding:12px 14px;margin:14px 0 10px;font-weight:700}
+.verdict.ok{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.verdict.ko{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.verdict.err{background:var(--orange-soft);color:var(--orange);border:1px solid var(--orange)}
+.verdict span.d{font-weight:400;color:var(--ink);display:block;margin-top:4px}
+
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.keys button{padding:4px 12px;font-size:1.05rem;min-width:2.4rem}
+.keys .lab,.lab2{color:var(--muted);font-size:.95rem}
+.examples{margin:12px 0 4px}
+.exlist{display:grid;gap:6px;margin:6px 0}
+.exlist button{background:var(--surface);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:400;padding:8px 12px;font-family:var(--font-math);font-size:1.08rem}
+.exlist button:hover{border-color:var(--blue)}
+.eg{font-weight:400;color:var(--muted);font-size:.9rem}
+.pv{font-family:var(--font-math);font-size:1.25rem;min-height:1.9rem;padding:4px 2px 0;color:var(--ink)}
+.pv:empty::before{content:"\00a0"}
+td.diff{background:var(--red-soft);color:var(--red);font-weight:700}
+td.same{color:var(--green)}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style>
+<section id="p-testeur" role="tabpanel" aria-labelledby="t-testeur" hidden>
+  <div class="card">
+    <h2>Ces deux expressions sont-elles égales ?</h2>
+    <p class="lead">Pour prouver qu'une égalité est <b>fausse</b>, un seul nombre suffit. Le testeur calcule les deux expressions pour plusieurs valeurs de x et te montre où elles se séparent.</p>
+    <div class="pair">
+      <div class="field"><label for="ea">Expression A <span class="eg">par exemple (x − 12)² − 25</span></label><input type="text" id="ea" class="fx" autocomplete="off" spellcheck="false"><div class="pv" id="pva"></div></div>
+      <div class="field"><label for="eb">Expression B <span class="eg">par exemple x² − 144 − 25</span></label><input type="text" id="eb" class="fx" autocomplete="off" spellcheck="false"><div class="pv" id="pvb"></div></div>
+    </div>
+    <div class="keys" id="keys" role="group" aria-label="Touches pour écrire une expression">
+      <span class="lab">Touches :</span>
+      <button type="button" class="ghost" data-ins="x" aria-label="x"><i>x</i></button>
+      <button type="button" class="ghost" data-ins="²" aria-label="carré"><i>x</i>²</button>
+      <button type="button" class="ghost" data-ins="³" aria-label="cube"><i>x</i>³</button>
+      <button type="button" class="ghost" data-ins=" × " aria-label="fois">×</button>
+      <button type="button" class="ghost" data-ins=" ÷ " aria-label="divisé par">÷</button>
+      <button type="button" class="ghost" data-ins="(" aria-label="parenthèse ouvrante">(</button>
+      <button type="button" class="ghost" data-ins=")" aria-label="parenthèse fermante">)</button>
+      <button type="button" class="ghost" data-ins=" − " aria-label="moins">−</button>
+      <button type="button" class="ghost" data-ins=" + " aria-label="plus">+</button>
+      <button type="button" class="ghost" data-clear="1">Effacer le champ</button>
+    </div>
+    <div class="presets" id="presets" aria-label="Expressions de ma fonction"></div>
+    <div class="examples">
+      <div class="lab2">Pour voir le testeur à l'œuvre, clique sur un exemple : il remplit A et B à ta place.</div>
+      <div class="exlist" id="exlist"></div>
+      <p class="note">Pour tester une copie du DNS : mets dans A la première ligne de la copie et dans B la ligne que tu soupçonnes d'être fausse.</p>
+    </div>
+    <div id="verdict" role="status" aria-live="polite"></div>
+    <div style="overflow-x:auto"><table class="ev" id="test-table"></table></div>
+    <details>
+      <summary>Comment écrire les expressions</summary>
+      <p>Utilise les touches sous les champs, ou ton clavier : le carré s'écrit avec la touche <b><i>x</i>²</b>, la multiplication avec <b>×</b>. Tu peux écrire <span class="math">2x</span> sans signe de multiplication. Mets des parenthèses : <span class="math">(x − 7)(x − 17)</span>, <span class="math">4(x − 4)² − 36</span>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== 3. QUELLE ECRITURE ===================== -->
+<style>
+.qprog{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.qtext{font-size:1.25rem;font-weight:700;margin:6px 0 14px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:700px){.choices{grid-template-columns:1fr}}
+.choices button{background:var(--surface);color:var(--ink);border:2px solid var(--line);padding:12px;text-align:left}
+.choices button .math{display:block;color:var(--muted);font-size:.95rem;font-weight:400}
+.choices button:hover:not(:disabled){border-color:var(--blue)}
+.choices button.good{border-color:var(--green);background:var(--green-soft)}
+.choices button.bad{border-color:var(--red);background:var(--red-soft)}
+.choices button:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}
+.fb.ok{background:var(--green-soft);border:1px solid var(--green)}
+.fb.ko{background:var(--red-soft);border:1px solid var(--red)}
+.fb b.t{display:block;margin-bottom:4px}
+.score{font-size:2.2rem;font-weight:700;color:var(--blue)}
+.miss{margin:10px 0 0;padding-left:20px}
+</style>
+<section id="p-forme" role="tabpanel" aria-labelledby="t-forme" hidden>
+  <div class="card">
+    <h2>Quelle écriture choisir ?</h2>
+    <p class="lead">Une question appelle une écriture. Huit questions avec <b>ta</b> fonction ; chaque réponse est expliquée.</p>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+<!-- ===================== 4. SOLUTIONS ===================== -->
+<style>
+.eqrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.eqrow .field{flex:1 1 220px}
+.eqrow input[type=text]{width:100%;font:1.1rem var(--font-math);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lines{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.lines li{padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.lines li.good{background:var(--green-soft);border-color:var(--green)}
+.lines li.bad{background:var(--red-soft);border-color:var(--red)}
+.lines li .math{font-weight:600}
+.hint{margin-top:10px;padding:10px 14px;border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 8px 8px 0}
+</style>
+<section id="p-solutions" role="tabpanel" aria-labelledby="t-solutions" hidden>
+  <div class="card">
+    <h2>Je vérifie mes solutions</h2>
+    <p class="lead">Choisis une équation, écris les solutions que tu as trouvées, séparées par « ; » ou « ou ». La page calcule f pour chacune et te dit si ça marche, sans te donner la réponse. S'il n'y a aucune solution, écris « aucune ».</p>
+    <div class="eqrow">
+      <div class="field"><label for="eq">Équation</label><select id="eq"></select></div>
+      <div class="field"><label for="sol">Mes solutions</label><input type="text" id="sol" autocomplete="off" spellcheck="false" placeholder="par exemple : 3 ; 8"></div>
+      <button id="sol-ok" class="primary" type="button">Vérifier</button>
+    </div>
+    <div id="sol-out" role="status" aria-live="polite"></div>
+    <button id="hint-btn" class="ghost" type="button" style="margin-top:10px">Un indice</button>
+    <div id="hint-out" class="hint" hidden></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const PAIRS = {"1":[9,6],"2":[9,4],"3":[11,2],"4":[12,3],"5":[10,4],"6":[12,5],"7":[5,3],"8":[10,2],"9":[7,5],"10":[4,2],"11":[8,3],"12":[8,5],"13":[8,4],"14":[5,4],"15":[9,5],"16":[7,3],"17":[6,4],"18":[7,4],"19":[12,2],"20":[7,2],"21":[8,2],"22":[9,3],"23":[10,6],"24":[11,6],"25":[11,5],"26":[6,5],"27":[5,2],"28":[4,3],"29":[8,6],"30":[3,2],"31":[12,6],"32":[10,5],"33":[11,3],"34":[10,3],"35":[7,6],"36":[6,2],"37":[12,4],"38":[11,4],"39":[9,2],"40":[6,3]};
+const DEMO_N = 6;
+const SAVE_KEY = "atelier-calcul-litteral-n";
+const NAMES = {canon:"forme canonique", dev:"forme développée", fact:"forme factorisée"};
+
+/* ---------- état (aussi conservé quand la page est republiée) ---------- */
+const S = {n:null, tab:"fonction", view:"full", three:true, zeros:true, vertex:true, yint:true, ortho:false,
+           x:5, ea:"", eb:"", eq:"0", sol:""};
+let P = null;           // paramètres de la fonction : {h,k,k2,a,b,c,th}
+let quizState = null;
+
+const $ = id => document.getElementById(id);
+const minus = s => String(s).replace(/-/g,"−");
+function fmt(v){ const r = Math.round(v*1e6)/1e6; return minus(String(r).replace(".",",")); }
+function params(n){ const [h,k] = PAIRS[n]; return {h,k,k2:k*k,a:h-k,b:h+k,c:h*h-k*k,th:2*h}; }
+const sgn = (v,pre="x") => v>=0 ? `${pre} − ${v}` : `${pre} + ${-v}`;
+function exprs(){
+  const {h,k2,th,c,a,b} = P;
+  return {canon:`(x − ${h})² − ${k2}`, dev:`x² − ${th}x + ${c}`, fact:`(x − ${a})(x − ${b})`};
+}
+const fn = {
+  canon:x=>(x-P.h)**2-P.k2,
+  dev:x=>x*x-P.th*x+P.c,
+  fact:x=>(x-P.a)*(x-P.b)
+};
+const f = x => fn.canon(x);
+function snap(){ try{ window.claude?.hot?.snapshot(()=>JSON.parse(JSON.stringify(S))); }catch(e){} }
+function save(){ snap(); }
+
+/* ---------- numéro de liste ---------- */
+function applyNumber(n, fromUser){
+  P = params(n);
+  S.n = fromUser ? n : S.n;
+  const demo = S.n===null;
+  $("banner").hidden = !demo;
+  $("chip").textContent = demo ? "exemple : n° "+DEMO_N : "n° "+n;
+  buildAll();
+}
+function submitNumber(){
+  const v = Number($("num").value);
+  const err = $("num-err");
+  if(!Number.isInteger(v) || v<1 || v>40){ err.hidden=false; err.textContent="Entre un nombre entier entre 1 et 40 (ton numéro de liste)."; return; }
+  err.hidden=true;
+  try{ localStorage.setItem(SAVE_KEY, String(v)); }catch(e){}
+  S.n=v; S.eb=""; S.ea=""; S.sol=""; resetTesteur();
+  applyNumber(v,true); save();
+}
+
+/* ---------- onglets ---------- */
+function showTab(name){
+  S.tab=name;
+  for(const t of ["fonction","testeur","forme","solutions"]){
+    const on = t===name;
+    $("t-"+t).setAttribute("aria-selected", on);
+    $("t-"+t).tabIndex = on?0:-1;
+    $("p-"+t).hidden = !on;
+  }
+  if(name==="fonction") requestAnimationFrame(drawPlot);
+  save();
+}
+
+/* ====================== 1. Ma fonction ====================== */
+function buildForms(){
+  const e = exprs();
+  $("forms").innerHTML = `
+   <div class="form canon"><div class="name">Forme canonique</div><div class="expr">f(x) = ${e.canon}</div><div class="see">Se lit : le point le plus bas, <span class="math">(${P.h} ; −${P.k2})</span>.</div></div>
+   <div class="form dev"><div class="name">Forme développée</div><div class="expr">f(x) = ${e.dev}</div><div class="see">Se lit : la courbe coupe l'axe des ordonnées en <span class="math">(0 ; ${P.c})</span>.</div></div>
+   <div class="form fact"><div class="name">Forme factorisée</div><div class="expr">f(x) = ${e.fact}</div><div class="see">Se lit : les zéros <span class="math">${P.a}</span> et <span class="math">${P.b}</span>, où la courbe coupe l'axe des abscisses.</div></div>`;
+  const xs = $("xs"); xs.max = P.th+2; xs.min = -2;
+  if(S.x>P.th+2 || S.x<-2) S.x = Math.min(P.th, 5);
+  xs.value = S.x;
+  buildEval();
+}
+function buildEval(){
+  const x = S.x, {h,k2,th,c,a,b} = P;
+  const xx = x<0 ? `(${minus(x)})` : x;
+  const t1 = `(${xx} − ${h})² − ${k2}`;
+  const sub = (v) => v<0?`(${minus(v)})`:`${v}`;
+  const canon = `(${sub(x)} − ${h})² − ${k2}`;
+  const dev = `${sub(x)}² − ${th} × ${sub(x)} + ${c}`;
+  const fact = `(${sub(x)} − ${a})(${sub(x)} − ${b})`;
+  const r = fmt(f(x));
+  $("xs-out").textContent = "x = "+minus(x);
+  $("ev").innerHTML = `
+   <tr><th>Écriture</th><th>Calcul avec x = ${minus(x)}</th><th>Résultat</th></tr>
+   <tr><td><span class="swatch" style="background:var(--c-canon)"></span>Canonique</td><td><span class="math">${canon}</span></td><td class="res math">${r}</td></tr>
+   <tr><td><span class="swatch" style="background:var(--c-dev)"></span>Développée</td><td><span class="math">${dev}</span></td><td class="res math">${r}</td></tr>
+   <tr><td><span class="swatch" style="background:var(--c-fact)"></span>Factorisée</td><td><span class="math">${fact}</span></td><td class="res math">${r}</td></tr>`;
+}
+
+/* ----- graphique ----- */
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function niceStep(span, px){
+  const target = 34; const per = px/span; // pixels par unité
+  for(const s of [1,2,5,10,20,50,100]) if(s*per>=target) return s;
+  return 100;
+}
+function windowFor(){
+  const {h,k,k2,a,b,c,th} = P;
+  if(S.view==="vertex") return {x0:a-3, x1:b+3, y0:-k2-3, y1:6*k+10};
+  return {x0:-1, x1:th+1, y0:-k2-Math.max(3,Math.round(0.12*(c+k2))), y1:c+Math.max(5,Math.round(c*0.1))};
+}
+function drawPlot(){
+  const cv = $("plot"); if(!cv || $("p-fonction").hidden) return;
+  const dpr = window.devicePixelRatio||1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  const g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
+  const col = {grid:cssVar("--grid"), axis:cssVar("--axis"), ink:cssVar("--ink"), bg:cssVar("--surface"),
+               cc:cssVar("--c-canon"), cd:cssVar("--c-dev"), cf:cssVar("--c-fact"), muted:cssVar("--muted"), red:cssVar("--red")};
+  g.fillStyle = col.bg; g.fillRect(0,0,W,H);
+  let {x0,x1,y0,y1} = windowFor();
+  const padL=44, padR=14, padT=12, padB=28;
+  const pw = W-padL-padR, ph = H-padT-padB;
+  let sx = pw/(x1-x0), sy = ph/(y1-y0);
+  if(S.ortho){
+    const s = Math.min(sx,sy);
+    const cx = (x0+x1)/2, cy=(y0+y1)/2;
+    x0 = cx-pw/(2*s); x1 = cx+pw/(2*s); y0 = cy-ph/(2*s); y1 = cy+ph/(2*s); sx=sy=s;
+  }
+  const X = x => padL+(x-x0)*sx, Y = y => padT+(y1-y)*sy;
+  // grille et graduations
+  const stx = niceStep(x1-x0,pw), sty = niceStep(y1-y0,ph);
+  g.font = "12px "+cssVar("--font-body"); g.textBaseline="middle";
+  g.lineWidth=1; g.strokeStyle=col.grid; g.fillStyle=col.muted;
+  for(let x=Math.ceil(x0/stx)*stx; x<=x1; x+=stx){ g.beginPath(); g.moveTo(X(x),padT); g.lineTo(X(x),padT+ph); g.stroke(); }
+  for(let y=Math.ceil(y0/sty)*sty; y<=y1; y+=sty){ g.beginPath(); g.moveTo(padL,Y(y)); g.lineTo(padL+pw,Y(y)); g.stroke(); }
+  // axes
+  g.strokeStyle=col.axis; g.lineWidth=1.5;
+  const ax = Math.min(Math.max(0,x0),x1), ay = Math.min(Math.max(0,y0),y1);
+  g.beginPath(); g.moveTo(padL,Y(ay)); g.lineTo(padL+pw,Y(ay)); g.stroke();
+  g.beginPath(); g.moveTo(X(ax),padT); g.lineTo(X(ax),padT+ph); g.stroke();
+  g.fillStyle=col.muted; g.textAlign="center";
+  for(let x=Math.ceil(x0/stx)*stx; x<=x1; x+=stx){ if(x===0) continue; g.fillText(minus(x), X(x), padT+ph+14); }
+  g.textAlign="right";
+  for(let y=Math.ceil(y0/sty)*sty; y<=y1; y+=sty){ if(y===0) continue; g.fillText(minus(y), padL-6, Y(y)); }
+  g.fillStyle=col.ink; g.textAlign="left"; g.font="italic 14px "+cssVar("--font-math"); g.fillText("x", padL+pw-10, Y(ay)-10); g.textAlign="right"; g.fillText("y", X(ax)-8, padT+8);
+  // courbes
+  g.save(); g.beginPath(); g.rect(padL,padT,pw,ph); g.clip();
+  const curves = S.three
+    ? [[fn.canon,col.cc,9,.35,[]],[fn.dev,col.cd,5.5,.8,[]],[fn.fact,col.cf,2.2,1,[]]]
+    : [[fn.canon,col.cc,3,1,[]]];
+  g.lineJoin="round"; g.lineCap="round";
+  for(const [fun,c,w,al,dash] of curves){
+    g.strokeStyle=c; g.lineWidth=w; g.globalAlpha=al; g.setLineDash(dash); g.beginPath();
+    const n=Math.ceil(pw/2);
+    for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n, y=fun(x); i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)); }
+    g.stroke();
+  }
+  g.restore(); g.globalAlpha=1; g.setLineDash([]);
+  // points remarquables
+  const pts=[];
+  if(S.zeros){ pts.push([P.a,0,col.cf,`(${P.a} ; 0)`,"above"],[P.b,0,col.cf,`(${P.b} ; 0)`,"above"]); }
+  if(S.vertex) pts.push([P.h,-P.k2,col.cc,`(${P.h} ; −${P.k2})`,"below"]);
+  if(S.yint) pts.push([0,P.c,col.cd,`(0 ; ${P.c})`,"right"]);
+  g.font = "bold 13px "+cssVar("--font-body");
+  for(const [x,y,c,label,pos] of pts){
+    const px=X(x), py=Y(y);
+    if(px<padL-1||px>padL+pw+1||py<padT-1||py>padT+ph+1) continue;
+    g.fillStyle=c; g.strokeStyle=col.bg; g.lineWidth=2.5;
+    g.beginPath(); g.arc(px,py,6,0,Math.PI*2); g.fill(); g.stroke();
+    const tw = g.measureText(label).width;
+    let tx = px+10, ty = py-14, ta="left";
+    if(pos==="below"){ tx=px; ty=py+18; ta="center"; }
+    if(pos==="above"){ tx=px; ty=py-16; ta="center"; }
+    if(tx+tw>padL+pw) { tx=px-10; ta="right"; }
+    g.textAlign=ta; g.lineWidth=4; g.strokeStyle=col.bg; g.strokeText(label,tx,ty); g.fillStyle=col.ink; g.fillText(label,tx,ty);
+  }
+  // point mobile
+  const mx=X(S.x), my=Y(f(S.x));
+  if(mx>=padL && mx<=padL+pw && my>=padT && my<=padT+ph){
+    g.fillStyle=col.red; g.strokeStyle=col.bg; g.lineWidth=2.5; g.beginPath(); g.arc(mx,my,5.5,0,Math.PI*2); g.fill(); g.stroke();
+  }
+  $("plot-desc").textContent = `Courbe de f : elle coupe l'axe des abscisses en ${P.a} et ${P.b}, son point le plus bas est (${P.h} ; −${P.k2}) et elle coupe l'axe des ordonnées en (0 ; ${P.c}). Le point rouge correspond à x = ${S.x}.`;
+  $("plot-warn").textContent = S.ortho
+    ? "Repère orthonormé : les deux axes ont la même échelle, la courbe est donc plus fine mais sa forme est la vraie."
+    : "Attention : l'échelle de l'axe des x et celle de l'axe des y sont différentes (ça rend la courbe plus large qu'elle ne l'est). Coche « Repère orthonormé » pour les égaliser.";
+}
+
+/* ====================== 2. Testeur ====================== */
+function tokenize(s){
+  s = s.replace(/\s+/g,"").replace(/[−–—]/g,"-").replace(/[×·*]/g,"*").replace(/÷/g,"/")
+       .replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/⁶/g,"^6").replace(/,/g,".").toLowerCase();
+  const t=[]; let i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(/[0-9.]/.test(ch)){ let j=i; while(j<s.length && /[0-9.]/.test(s[j])) j++; const v=parseFloat(s.slice(i,j)); if(Number.isNaN(v)) throw new Error("un nombre est mal écrit"); t.push({t:"n",v}); i=j; }
+    else if(ch==="x"){ t.push({t:"x"}); i++; }
+    else if("+-*/^()".includes(ch)){ t.push({t:ch}); i++; }
+    else throw new Error("le symbole « "+ch+" » n'est pas reconnu");
+  }
+  return t;
+}
+function parseExpr(str){
+  const T=tokenize(str); let p=0;
+  const peek=()=>T[p];
+  function atom(){
+    const t=T[p++];
+    if(!t) throw new Error("l'expression est incomplète");
+    if(t.t==="n") return ()=>t.v;
+    if(t.t==="x") return x=>x;
+    if(t.t==="("){ const e=expr(); if(!peek()||peek().t!==")") throw new Error("il manque une parenthèse fermante"); p++; return e; }
+    throw new Error("« "+t.t+" » est mal placé");
+  }
+  function power(){
+    const b=atom();
+    if(peek() && peek().t==="^"){ p++; const e=unary(); return x=>Math.pow(b(x),e(x)); }
+    return b;
+  }
+  function unary(){
+    if(peek() && peek().t==="-"){ p++; const f=unary(); return x=>-f(x); }
+    if(peek() && peek().t==="+"){ p++; return unary(); }
+    return power();
+  }
+  function term(){
+    let l=unary();
+    while(peek()){
+      const t=peek().t;
+      if(t==="*"||t==="/"){ p++; const R=unary(), L=l; l = t==="*" ? x=>L(x)*R(x) : x=>L(x)/R(x); }
+      else if(t==="n"||t==="x"||t==="("){ const R=power(), L=l; l=x=>L(x)*R(x); }
+      else break;
+    }
+    return l;
+  }
+  function expr(){
+    let l=term();
+    while(peek() && (peek().t==="+"||peek().t==="-")){ const op=T[p++].t; const R=term(), L=l; l = op==="+" ? x=>L(x)+R(x) : x=>L(x)-R(x); }
+    return l;
+  }
+  if(!T.length) throw new Error("le champ est vide");
+  const e=expr();
+  if(p<T.length) throw new Error("je ne comprends pas la fin de l'expression");
+  return e;
+}
+function resetTesteur(){ $("ea").value=""; $("eb").value=""; }
+function buildPresets(){
+  const e=exprs();
+  const mk=(lab,val)=>`<button type="button" class="ghost" data-fill="${val}">${lab}</button>`;
+  const asText=s=>s;
+  $("presets").innerHTML = `<span style="align-self:center;color:var(--muted)">Mettre dans A :</span>`
+     + [["canonique",e.canon],["développée",e.dev],["factorisée",e.fact]].map(([l,v])=>mk(l,asText(v))).join("")
+     + `<span style="align-self:center;color:var(--muted);margin-left:8px">dans B :</span>`
+     + [["canonique",e.canon],["développée",e.dev],["factorisée",e.fact]].map(([l,v])=>`<button type="button" class="ghost" data-fillb="${asText(v)}">${l}</button>`).join("");
+}
+const EXAMPLES = [
+  {a:"(x − 12)² − 25", b:"x² − 12² − 25", t:"Léa développe (x − 12)² − 25 et écrit x² − 12² − 25."},
+  {a:"(x − 7)(x − 17)", b:"x² − 17x − 7x − 119", t:"Inès développe (x − 7)(x − 17) et écrit x² − 17x − 7x − 119."},
+  {a:"4(x − 4)² − 36", b:"(4x − 16)² − 36", t:"Tom écrit que 4(x − 4)² − 36 est égal à (4x − 16)² − 36."},
+  {a:"(x − 7)(x − 17)", b:"x² − 24x + 119", t:"Un développement correct : (x − 7)(x − 17) = x² − 24x + 119."}
+];
+function buildExamples(){
+  $("exlist").innerHTML = EXAMPLES.map((e,i)=>`<button type="button" data-ex="${i}">${e.t}</button>`).join("");
+}
+/* écriture « formule » : ^2 devient ², * devient ×, - devient − */
+const SUP = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+function norm(t){ return t.replace(/\^([0-9])/g,(m,d)=>SUP[d]).replace(/\*/g,"×").replace(/-/g,"−").replace(/X/g,"x"); }
+function normField(el){
+  const pos=el.selectionStart, before=el.value, after=norm(before);
+  if(after!==before){ const np=norm(before.slice(0,pos)).length; el.value=after; try{ el.setSelectionRange(np,np); }catch(e){} }
+}
+let lastField=null;
+function insertAtCaret(txt){
+  const el=lastField||$("ea"); el.focus();
+  const a=el.selectionStart??el.value.length, b=el.selectionEnd??a;
+  el.value=el.value.slice(0,a)+txt+el.value.slice(b);
+  const np=a+txt.length; el.setSelectionRange(np,np);
+  runTest();
+}
+function runTest(){
+  normField($("ea")); normField($("eb"));
+  S.ea=$("ea").value; S.eb=$("eb").value; save();
+  const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  $("pva").textContent=S.ea.trim()?"Je lis : "+S.ea:""; $("pvb").textContent=S.eb.trim()?"Je lis : "+S.eb:"";
+  const v=$("verdict"), tb=$("test-table");
+  if(!S.ea.trim() && !S.eb.trim()){ v.innerHTML=`<div class="verdict err">Écris deux expressions, ou charge-en une avec les boutons ci-dessus.<span class="d">Exemple : A = (x − 12)² − 25 et B = x² − 24x + 119.</span></div>`; tb.innerHTML=""; return; }
+  let A,B;
+  try{ A=parseExpr(S.ea); }catch(e){ v.innerHTML=`<div class="verdict err">Expression A : ${e.message}.<span class="d">Utilise les touches sous les champs (par exemple x² ou ×) et vérifie les parenthèses.</span></div>`; tb.innerHTML=""; return; }
+  try{ B=parseExpr(S.eb); }catch(e){ v.innerHTML=`<div class="verdict err">Expression B : ${e.message}.<span class="d">Utilise les touches sous les champs (par exemple x² ou ×) et vérifie les parenthèses.</span></div>`; tb.innerHTML=""; return; }
+  const xs=[]; for(let i=-10;i<=10;i++) xs.push(i); xs.push(-2.5,0.5,1.5,3.5);
+  const same=(u,w)=> Math.abs(u-w) <= 1e-9*Math.max(1,Math.abs(u),Math.abs(w));
+  const bad = xs.filter(x=>!same(A(x),B(x)));
+  const show=[-2,-1,0,1,2,3];
+  if(bad.length){
+    // une valeur « parlante » : x = 0 si elle diffère, sinon la plus petite en valeur absolue
+    const pick = bad.includes(0)?0:bad.slice().sort((u,w)=>Math.abs(u)-Math.abs(w))[0];
+    if(!show.includes(pick)) show.push(pick);
+    v.innerHTML=`<div class="verdict ko">Les deux expressions ne sont pas égales.<span class="d">Preuve : pour x = ${fmt(pick)}, A donne ${fmt(A(pick))} et B donne ${fmt(B(pick))}. Ce seul exemple suffit.</span></div>`;
+  }else{
+    v.innerHTML=`<div class="verdict ok">Les deux expressions donnent le même résultat pour toutes les valeurs testées (${xs.length} valeurs) : elles sont égales.<span class="d">Un test ne remplace pas un calcul, mais pour des expressions de ce type, c'est un excellent contrôle.</span></div>`;
+  }
+  show.sort((u,w)=>u-w);
+  tb.innerHTML = `<tr><th>x</th>${show.map(x=>`<th class="math">${fmt(x)}</th>`).join("")}</tr>`
+    + `<tr><th>A(x)</th>${show.map(x=>`<td class="math">${fmt(A(x))}</td>`).join("")}</tr>`
+    + `<tr><th>B(x)</th>${show.map(x=>`<td class="math ${same(A(x),B(x))?"same":"diff"}">${fmt(B(x))}</td>`).join("")}</tr>`;
+}
+
+/* ====================== 3. Quelle écriture ====================== */
+function questionBank(){
+  const {h,k,k2,a,b,c,th} = P;
+  const m = 2*k+1, r = k+1;
+  return [
+   {q:`Résoudre l'équation f(x) = 0`, ans:"fact", why:`On obtient un produit nul : (x − ${a})(x − ${b}) = 0. Un produit est nul si l'un de ses facteurs est nul, donc x = ${a} ou x = ${b}.`},
+   {q:`Calculer f(0)`, ans:"dev", why:`Avec x = 0, tous les termes en x disparaissent : il reste la constante ${c}. Avec la forme développée, f(0) se lit sans calcul.`},
+   {q:`Résoudre l'équation f(x) = −${k2}`, ans:"canon", why:`(x − ${h})² − ${k2} = −${k2} devient (x − ${h})² = 0 : un carré isolé égal à 0, donc x = ${h}.`},
+   {q:`Résoudre l'équation f(x) = ${c}`, ans:"dev", why:`${c} est la constante de la forme développée : x² − ${th}x + ${c} = ${c} donne x² − ${th}x = 0, puis x(x − ${th}) = 0, donc x = 0 ou x = ${th}.`},
+   {q:`Calculer f(${h})`, ans:"canon", why:`Pour x = ${h}, le terme (x − ${h})² vaut 0 : il reste −${k2}. Avec les autres écritures il faudrait faire plus de calculs.`},
+   {q:`Calculer f(${a})`, ans:"fact", why:`Pour x = ${a}, le facteur (x − ${a}) vaut 0, donc le produit est 0 : f(${a}) = 0.`},
+   {q:`Trouver le minimum de f`, ans:"canon", why:`Un carré est toujours positif ou nul, donc (x − ${h})² ≥ 0 et f(x) ≥ −${k2}. Le minimum −${k2} est atteint pour x = ${h}.`},
+   {q:`Trouver où la courbe coupe l'axe des abscisses`, ans:"fact", why:`Ce sont les points où f(x) = 0. La forme factorisée donne directement les zéros ${a} et ${b}.`},
+   {q:`Trouver où la courbe coupe l'axe des ordonnées`, ans:"dev", why:`C'est le point d'abscisse 0 : son ordonnée est f(0), c'est-à-dire la constante ${c} de la forme développée.`},
+   {q:`Résoudre l'équation f(x) = ${m}`, ans:"canon", why:`(x − ${h})² − ${k2} = ${m} donne (x − ${h})² = ${m+k2}, soit (x − ${h})² = ${r}². On obtient x − ${h} = ${r} ou x − ${h} = −${r} : x = ${h+r} ou x = ${h-r}.`}
+  ];
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startQuiz(){
+  quizState = {qs:shuffle(questionBank()).slice(0,8), i:0, score:0, missed:[], done:false, answered:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  const el=$("quiz"), st=quizState, e=exprs();
+  if(st.i>=st.qs.length){
+    const miss = st.missed.map(q=>`<li><b>${q.q}</b> : ${NAMES[q.ans]}. ${q.why}</li>`).join("");
+    el.innerHTML = `<div class="score">${st.score} / ${st.qs.length}</div>
+      <p>${st.score===st.qs.length?"Parfait : tu choisis la bonne écriture à chaque fois.":st.score>=6?"Bien, il reste une ou deux questions à revoir.":"Revois les explications ci-dessous, puis recommence."}</p>
+      ${miss?`<p><b>À revoir :</b></p><ul class="miss">${miss}</ul>`:""}
+      <p><button type="button" id="q-again" class="primary">Recommencer avec d'autres questions</button></p>`;
+    $("q-again").onclick=startQuiz; return;
+  }
+  const q=st.qs[st.i];
+  el.innerHTML = `<div class="qprog"><span>Question ${st.i+1} sur ${st.qs.length}</span><span>Score : ${st.score}</span></div>
+    <div class="qtext">${q.q} <span class="math" style="color:var(--muted);font-weight:400">pour f(x) = ${e.canon}</span></div>
+    <div class="choices" id="choices">
+      <button type="button" data-a="canon"><b>Forme canonique</b><span class="math">${e.canon}</span></button>
+      <button type="button" data-a="dev"><b>Forme développée</b><span class="math">${e.dev}</span></button>
+      <button type="button" data-a="fact"><b>Forme factorisée</b><span class="math">${e.fact}</span></button>
+    </div><div id="fb"></div>`;
+  $("choices").addEventListener("click", ev=>{
+    const btn=ev.target.closest("button[data-a]"); if(!btn || st.answered) return;
+    st.answered=true; const a=btn.dataset.a, ok=a===q.ans;
+    for(const b of $("choices").querySelectorAll("button")){ b.disabled=true; if(b.dataset.a===q.ans) b.classList.add("good"); else if(b===btn) b.classList.add("bad"); }
+    if(ok) st.score++; else st.missed.push(q);
+    $("fb").innerHTML = `<div class="fb ${ok?"ok":"ko"}"><b class="t">${ok?"Oui, c'est la forme "+NAMES[q.ans].replace("forme ","")+".":"Non : ici, c'est la "+NAMES[q.ans]+"."}</b>${q.why}</div>
+       <p><button type="button" id="q-next" class="primary">${st.i+1<st.qs.length?"Question suivante":"Voir mon score"}</button></p>`;
+    $("q-next").focus();
+    $("q-next").onclick=()=>{ st.i++; st.answered=false; renderQuiz(); };
+  });
+}
+
+/* ====================== 4. Solutions ====================== */
+function equations(){
+  const {k,k2,c} = P;
+  return [
+    {id:"0", label:"f(x) = 0", m:0, form:"fact", hint:`Cette équation fait apparaître un produit nul avec la forme factorisée : (x − …)(x − …) = 0.`},
+    {id:"1", label:`f(x) = −${k2}`, m:-k2, form:"canon", hint:`Écris la forme canonique : le −${k2} se simplifie des deux côtés et il reste un carré égal à 0.`},
+    {id:"2", label:`f(x) = ${c}`, m:c, form:"dev", hint:`${c} est la constante de la forme développée : elle se simplifie, puis on met x en facteur.`},
+    {id:"3", label:`f(x) = ${2*k+1}`, m:2*k+1, form:"canon", hint:`Avec la forme canonique, isole le carré : (x − ${P.h})² = un nombre. Ce nombre est le carré d'un entier.`},
+    {id:"4", label:`f(x) = −${k2+2}`, m:-(k2+2), form:"canon", hint:`Avec la forme canonique, tu obtiens un carré égal à un nombre négatif. Que peux-tu dire d'un carré ?`}
+  ];
+}
+function buildEq(){
+  const sel=$("eq"); sel.innerHTML = equations().map(e=>`<option value="${e.id}">${e.label}</option>`).join("");
+  sel.value = S.eq; if(!sel.value){ sel.value="0"; S.eq="0"; }
+  $("sol").value = S.sol; $("sol-out").innerHTML=""; $("hint-out").hidden=true;
+}
+function parseNumber(tok){
+  tok = tok.replace(/−/g,"-").replace(/,/g,".");
+  if(/^-?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(tok)){ const [u,w]=tok.split("/"); return parseFloat(u)/parseFloat(w); }
+  if(/^-?\d+(\.\d+)?$/.test(tok)) return parseFloat(tok);
+  return NaN;
+}
+function checkSolutions(){
+  S.eq=$("eq").value; S.sol=$("sol").value; save();
+  const eq=equations().find(e=>e.id===S.eq), out=$("sol-out");
+  const D=eq.m+P.k2, expected = D<0?[]:D===0?[P.h]:[P.h-Math.sqrt(D), P.h+Math.sqrt(D)];
+  const raw=S.sol.trim().toLowerCase();
+  if(!raw){ out.innerHTML=`<div class="verdict err">Écris tes solutions, ou « aucune ».</div>`; return; }
+  if(/^(aucune?|pas de solution|auc|vide|∅)/.test(raw)){
+    out.innerHTML = expected.length===0
+      ? `<div class="verdict ok">Oui : cette équation n'a aucune solution.<span class="d">Justification attendue : avec la forme canonique, (x − ${P.h})² serait égal à un nombre négatif, ce qui est impossible pour un carré.</span></div>`
+      : `<div class="verdict ko">Cette équation a au moins une solution.<span class="d">Teste une valeur : calcule f(x) et compare avec ${fmt(eq.m)}.</span></div>`;
+    return;
+  }
+  const toks = raw.split(/;|\bou\b|\bet\b|\s+/).map(s=>s.trim()).filter(Boolean);
+  const vals=[]; const badTok=[];
+  for(const t of toks){ const v=parseNumber(t); if(Number.isNaN(v)) badTok.push(t); else if(!vals.some(u=>Math.abs(u-v)<1e-9)) vals.push(v); }
+  if(badTok.length){ out.innerHTML=`<div class="verdict err">Je ne comprends pas : ${badTok.map(t=>"« "+t+" »").join(", ")}.<span class="d">Écris des nombres séparés par « ; » ou « ou » (par exemple 3 ; 8, ou 1/3 ; −1).</span></div>`; return; }
+  const lines = vals.map(v=>{
+    const fv=f(v), ok=Math.abs(fv-eq.m)<1e-9;
+    return {ok, html: ok
+      ? `<li class="good">✓ x = <span class="math">${fmt(v)}</span> convient : f(${fmt(v)}) = ${fmt(fv)}.</li>`
+      : `<li class="bad">✗ x = <span class="math">${fmt(v)}</span> ne convient pas : f(${fmt(v)}) = ${fmt(fv)}, et non ${fmt(eq.m)}.</li>`};
+  });
+  const good = lines.filter(l=>l.ok).length, wrong = lines.length-good;
+  let head;
+  if(wrong===0 && good===expected.length) head=`<div class="verdict ok">Complet : tu as toutes les solutions de ${eq.label}.<span class="d">Écriture la plus adaptée ici : la ${NAMES[eq.form]}. Rédige le calcul sur ta copie avec cette écriture.</span></div>`;
+  else if(wrong===0 && good<expected.length) head=`<div class="verdict ko">Tout ce que tu donnes convient, mais il en manque ${expected.length===0?"":(expected.length-good===1?"une":(expected.length-good))}.<span class="d">${expected.length===2?"Cette équation a deux solutions.":"Il y a d'autres solutions."} ${eq.form==="dev"?"Vérifie que tu n'as pas perdu une solution (par exemple en divisant par x : x peut valoir 0).":"Relis ton calcul : un produit nul ou un carré peut donner deux cas."}</span></div>`;
+  else if(wrong>0 && expected.length===0) head=`<div class="verdict ko">Cette équation n'a aucune solution.<span class="d">Aucune valeur ne convient. Écris « aucune » et justifie avec la forme canonique.</span></div>`;
+  else head=`<div class="verdict ko">${wrong===1?"Une de tes valeurs ne convient pas.":"Certaines de tes valeurs ne conviennent pas."}<span class="d">Reprends ton calcul ligne par ligne : une erreur de signe ou une mauvaise factorisation est fréquente. Teste ensuite ta nouvelle valeur ici.</span></div>`;
+  out.innerHTML = head + `<ul class="lines">${lines.map(l=>l.html).join("")}</ul>`;
+}
+function showHint(){
+  const eq=equations().find(e=>e.id===$("eq").value), el=$("hint-out");
+  el.hidden=false; el.innerHTML=`<b>Indice.</b> ${eq.hint}`;
+}
+
+/* ====================== assemblage ====================== */
+function buildAll(){
+  buildForms(); buildPresets(); buildExamples(); buildEq(); startQuiz();
+  $("ea").value=S.ea; $("eb").value=S.eb;
+  $("o-three").checked=S.three; $("o-zeros").checked=S.zeros; $("o-vertex").checked=S.vertex; $("o-y").checked=S.yint; $("o-ortho").checked=S.ortho;
+  setView(S.view, true);
+  if($("ea").value||$("eb").value) runTest(); else { $("verdict").innerHTML=""; $("test-table").innerHTML=""; }
+  drawPlot();
+}
+function setView(v, quiet){
+  S.view=v; $("v-full").setAttribute("aria-pressed", v==="full"); $("v-vertex").setAttribute("aria-pressed", v==="vertex");
+  if(!quiet){ drawPlot(); save(); }
+}
+
+function wire(){
+  $("num-ok").onclick=submitNumber;
+  $("num").addEventListener("keydown",e=>{ if(e.key==="Enter") submitNumber(); });
+  const order=["fonction","testeur","forme","solutions"];
+  for(const t of order){
+    $("t-"+t).onclick=()=>showTab(t);
+    $("t-"+t).addEventListener("keydown",e=>{
+      const i=order.indexOf(t);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n=order[(i+(e.key==="ArrowRight"?1:order.length-1))%order.length]; showTab(n); $("t-"+n).focus(); }
+    });
+  }
+  $("v-full").onclick=()=>setView("full"); $("v-vertex").onclick=()=>setView("vertex");
+  for(const [id,key] of [["o-three","three"],["o-zeros","zeros"],["o-vertex","vertex"],["o-y","yint"],["o-ortho","ortho"]])
+    $(id).onchange=e=>{ S[key]=e.target.checked; drawPlot(); save(); };
+  $("xs").oninput=e=>{ S.x=Number(e.target.value); buildEval(); drawPlot(); save(); };
+  $("ea").oninput=runTest; $("eb").oninput=runTest;
+  $("presets").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.fill!==undefined) $("ea").value=b.dataset.fill; if(b.dataset.fillb!==undefined) $("eb").value=b.dataset.fillb; runTest(); };
+  $("exlist").onclick=e=>{ const b=e.target.closest("button[data-ex]"); if(!b) return; const ex=EXAMPLES[Number(b.dataset.ex)]; $("ea").value=ex.a; $("eb").value=ex.b; runTest(); };
+  for(const id of ["ea","eb"]) $(id).addEventListener("focus",e=>{ lastField=e.target; });
+  $("keys").addEventListener("mousedown",e=>{ if(e.target.closest("button")) e.preventDefault(); });
+  $("keys").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.clear){ const el=lastField||$("ea"); el.value=""; el.focus(); runTest(); } else insertAtCaret(b.dataset.ins); };
+  $("eq").onchange=()=>{ S.eq=$("eq").value; $("sol-out").innerHTML=""; $("hint-out").hidden=true; save(); };
+  $("sol").oninput=()=>{ S.sol=$("sol").value; save(); };
+  $("sol").addEventListener("keydown",e=>{ if(e.key==="Enter") checkSolutions(); });
+  $("sol-ok").onclick=checkSolutions; $("hint-btn").onclick=showHint;
+  if("ResizeObserver" in window) new ResizeObserver(()=>drawPlot()).observe($("plot").parentElement);
+  window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change",()=>drawPlot());
+  new MutationObserver(()=>drawPlot()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+}
+
+const MATH_RE = /(?<![A-Za-zÀ-ÿ])([xfhk])(?![A-Za-zÀ-ÿ])|(?<![A-Za-zÀ-ÿ])([AB])(?=\()/g;
+let italBusy=false, italQueued=false;
+function italicize(){
+  if(italBusy) return; italBusy=true; obs.disconnect();
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentElement; if(!p||p.closest("script,style,option,textarea,input,i,canvas,title,select")) return NodeFilter.FILTER_REJECT;
+    MATH_RE.lastIndex=0; return MATH_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  for(const n of nodes){
+    const html=n.nodeValue.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(MATH_RE,(m,a,b)=>"<i>"+(a||b)+"</i>");
+    const t=document.createElement("template"); t.innerHTML=html; n.replaceWith(t.content);
+  }
+  italBusy=false; obs.observe(document.body,{childList:true,characterData:true,subtree:true});
+}
+const obs = new MutationObserver(()=>{ if(italQueued) return; italQueued=true; requestAnimationFrame(()=>{ italQueued=false; italicize(); }); });
+
+function start(data){
+  Object.assign(S, data||{});
+  let saved=null; try{ saved=Number(localStorage.getItem(SAVE_KEY)); }catch(e){}
+  if(S.n===null && Number.isInteger(saved) && saved>=1 && saved<=40) S.n=saved;
+  wire();
+  const n = S.n===null ? DEMO_N : S.n;
+  if(S.n!==null) $("num").value=S.n;
+  applyNumber(n, false);
+  showTab(S.tab||"fonction");
+  italicize();
+}
+if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
