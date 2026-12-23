@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier calcul littéral</title>
+<meta name="claude:search" content="Atelier interactif de calcul littéral pour élèves de Seconde. L'élève entre son numéro de liste, obtient sa fonction du second degré sous trois écritures (canonique, développée, factorisée), la voit tracée, teste si deux expressions sont égales, s'entraîne à choisir la bonne écriture et vérifie ses solutions d'équations par substitution. Aspect sobre, bleu et blanc, avec un graphique et des onglets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -56,6 +57,24 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--blue
 button.ghost{background:transparent;color:var(--blue);font-weight:400}
 button:focus-visible,input:focus-visible,select:focus-visible,[role=tab]:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 </style>
+<style>
+@font-face{font-family:'TIMono';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'TIMono';font-weight:700;src:url(data:font/woff2;base64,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) format('woff2')}
+
+/* écrans de calculatrice */
+.ti{margin-top:18px;border-top:2px solid var(--line);padding-top:14px}
+.ti h3{font-size:1.1rem;color:var(--blue);margin:0 0 4px}
+.tigrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+@media (max-width:760px){.tigrid{grid-template-columns:1fr}}
+.tigrid figure{margin:0}
+.tigrid .st{font-weight:700;margin-bottom:6px}
+.tigrid .tx{margin:6px 0 8px;font-size:.98rem}
+@media (min-width:761px){.tigrid .tx{min-height:5.2em}}
+.tigrid svg{max-width:420px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+kbd{display:inline-block;font:700 .92rem/1 var(--font-body);background:#2b2f36;color:#fff;border-radius:6px;padding:5px 9px;margin:1px 2px;border-bottom:3px solid #0f1115;white-space:nowrap}
+kbd.sec{background:#2f6fb5;border-bottom-color:#1c4577}
+.tinote{margin-top:6px;padding:10px 14px;border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 8px 8px 0}
+</style>
 <header class="top">
   <div>
     <h1>Atelier calcul littéral</h1>
@@ -81,7 +100,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=tab]:focus-v
 </style>
 <nav class="tabs" role="tablist" aria-label="Rubriques">
   <button role="tab" id="t-fonction" aria-controls="p-fonction" aria-selected="true">1. Ma fonction</button>
-  <button role="tab" id="t-testeur" aria-controls="p-testeur" aria-selected="false" tabindex="-1">2. Testeur d'égalité</button>
+  <button role="tab" id="t-testeur" aria-controls="p-testeur" aria-selected="false" tabindex="-1">2. Corriger une copie</button>
   <button role="tab" id="t-forme" aria-controls="p-forme" aria-selected="false" tabindex="-1">3. Quelle écriture ?</button>
   <button role="tab" id="t-solutions" aria-controls="p-solutions" aria-selected="false" tabindex="-1">4. Mes solutions</button>
 </nav>
@@ -151,43 +170,59 @@ table.ev td .math{display:inline-block}
   </div>
 </section>
 
-<!-- ===================== 2. TESTEUR ===================== -->
+<!-- ===================== 2. CORRIGER UNE COPIE ===================== -->
 <style>
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:700px){.pair{grid-template-columns:1fr}}
-.field label{display:block;font-weight:700;margin-bottom:4px}
-.field input[type=text]{width:100%;font:1.1rem var(--font-math);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.presets button{padding:5px 10px;font-size:.92rem}
 select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .verdict{border-radius:10px;padding:12px 14px;margin:14px 0 10px;font-weight:700}
 .verdict.ok{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
 .verdict.ko{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
 .verdict.err{background:var(--orange-soft);color:var(--orange);border:1px solid var(--orange)}
 .verdict span.d{font-weight:400;color:var(--ink);display:block;margin-top:4px}
-
-.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
 .keys button{padding:4px 12px;font-size:1.05rem;min-width:2.4rem}
 .keys .lab,.lab2{color:var(--muted);font-size:.95rem}
-.examples{margin:12px 0 4px}
-.exlist{display:grid;gap:6px;margin:6px 0}
-.exlist button{background:var(--surface);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:400;padding:8px 12px;font-family:var(--font-math);font-size:1.08rem}
-.exlist button:hover{border-color:var(--blue)}
-.eg{font-weight:400;color:var(--muted);font-size:.9rem}
-.pv{font-family:var(--font-math);font-size:1.25rem;min-height:1.9rem;padding:4px 2px 0;color:var(--ink)}
-.pv:empty::before{content:"\00a0"}
-td.diff{background:var(--red-soft);color:var(--red);font-weight:700}
-td.same{color:var(--green)}
+.exgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+@media (max-width:760px){.exgrid{grid-template-columns:1fr 1fr}}
+.exgrid button{background:var(--surface);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:400;padding:9px 11px;border-radius:10px;line-height:1.3}
+.exgrid button:hover{border-color:var(--blue)}
+.exgrid button.on{border:2px solid var(--blue);padding:8px 10px}
+.exgrid .who{font-weight:700;display:flex;align-items:center;gap:8px}
+.exgrid .av{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex:none}
+.exgrid .fx{display:block;font-family:var(--font-math);font-size:1rem;color:var(--muted);margin-top:5px}
+.paper{background-color:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px 0 10px;background-image:repeating-linear-gradient(transparent,transparent 47px,var(--line) 47px,var(--line) 48px);margin:6px 0 10px;display:grid;grid-template-columns:30px max-content 24px minmax(0,1fr) 34px;grid-auto-rows:48px;align-items:center}
+.ln{display:contents}
+.ln .n{color:var(--muted);font-size:1.05rem;text-align:center}
+.ln .l{font-family:var(--font-math);font-size:1.3rem;color:var(--ink);text-align:center}
+.ln input.lab0{width:4ch;max-width:46vw;text-align:right;padding-right:4px}
+@media (max-width:560px){.paper{grid-template-columns:24px max-content 18px minmax(0,1fr) 30px;padding:0 8px 0 4px}.ln .l,.ln input{font-size:1.02rem}.ln input.lab0{max-width:41vw}.ln input{padding:6px 4px}}
+.ln input{width:100%;border:0;background:transparent;color:var(--ink);font:1.3rem var(--font-math);padding:6px 8px;border-radius:8px;min-width:0}
+.ln input::placeholder{color:var(--muted);opacity:.7;font-size:1.05rem}
+.ln.bad input{outline:2px solid var(--red);outline-offset:-1px;background:var(--red-soft)}
+.ck{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;justify-self:end}
+.ck.ok{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.ck.ko{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.ck.qq{background:var(--orange-soft);color:var(--orange);border:1px solid var(--orange)}
+.paperbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}
+.paperbar button{padding:5px 10px;font-size:.92rem}
+.paperbar .lab2{margin-left:6px}
+.todo{margin-top:8px;padding:10px 14px;border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 8px 8px 0}
+.todo ol{margin:4px 0 0;padding-left:20px}
 details{margin-top:12px}
 summary{cursor:pointer;color:var(--blue);font-weight:700}
 </style>
 <section id="p-testeur" role="tabpanel" aria-labelledby="t-testeur" hidden>
   <div class="card">
-    <h2>Ces deux expressions sont-elles égales ?</h2>
-    <p class="lead">Pour prouver qu'une égalité est <b>fausse</b>, un seul nombre suffit. Le testeur calcule les deux expressions pour plusieurs valeurs de x et te montre où elles se séparent.</p>
-    <div class="pair">
-      <div class="field"><label for="ea">Expression A <span class="eg">par exemple (x − 12)² − 25</span></label><input type="text" id="ea" class="fx" autocomplete="off" spellcheck="false"><div class="pv" id="pva"></div></div>
-      <div class="field"><label for="eb">Expression B <span class="eg">par exemple x² − 144 − 25</span></label><input type="text" id="eb" class="fx" autocomplete="off" spellcheck="false"><div class="pv" id="pvb"></div></div>
+    <h2>Corriger une copie, ligne par ligne</h2>
+    <p class="lead">Recopie les lignes d'une copie (celles du DNS, ou ton propre travail). La page compare chaque ligne à la première avec plusieurs valeurs de <i>x</i> et repère la <b>première ligne fausse</b>, comme le ferait un professeur.</p>
+    <div class="lab2">Pour voir comment ça marche, charge une copie du DNS :</div>
+    <div class="exgrid" id="exlist"></div>
+    <div class="paper" id="paper"></div>
+    <div class="paperbar">
+      <button type="button" class="ghost" id="add-line">+ Ajouter une ligne</button>
+      <button type="button" class="ghost" id="rm-line">Retirer la dernière</button>
+      <button type="button" class="ghost" id="clear-all">Tout effacer</button>
+      <span class="lab2">Partir de ma fonction :</span>
+      <span id="presets" style="display:contents"></span>
     </div>
     <div class="keys" id="keys" role="group" aria-label="Touches pour écrire une expression">
       <span class="lab">Touches :</span>
@@ -195,24 +230,18 @@ summary{cursor:pointer;color:var(--blue);font-weight:700}
       <button type="button" class="ghost" data-ins="²" aria-label="carré"><i>x</i>²</button>
       <button type="button" class="ghost" data-ins="³" aria-label="cube"><i>x</i>³</button>
       <button type="button" class="ghost" data-ins=" × " aria-label="fois">×</button>
-      <button type="button" class="ghost" data-ins=" ÷ " aria-label="divisé par">÷</button>
       <button type="button" class="ghost" data-ins="(" aria-label="parenthèse ouvrante">(</button>
       <button type="button" class="ghost" data-ins=")" aria-label="parenthèse fermante">)</button>
       <button type="button" class="ghost" data-ins=" − " aria-label="moins">−</button>
       <button type="button" class="ghost" data-ins=" + " aria-label="plus">+</button>
-      <button type="button" class="ghost" data-clear="1">Effacer le champ</button>
-    </div>
-    <div class="presets" id="presets" aria-label="Expressions de ma fonction"></div>
-    <div class="examples">
-      <div class="lab2">Pour voir le testeur à l'œuvre, clique sur un exemple : il remplit A et B à ta place.</div>
-      <div class="exlist" id="exlist"></div>
-      <p class="note">Pour tester une copie du DNS : mets dans A la première ligne de la copie et dans B la ligne que tu soupçonnes d'être fausse.</p>
+      <button type="button" class="ghost" data-ins=" = " aria-label="égal">=</button>
     </div>
     <div id="verdict" role="status" aria-live="polite"></div>
-    <div style="overflow-x:auto"><table class="ev" id="test-table"></table></div>
+    <div id="ti-block" hidden></div>
     <details>
-      <summary>Comment écrire les expressions</summary>
-      <p>Utilise les touches sous les champs, ou ton clavier : le carré s'écrit avec la touche <b><i>x</i>²</b>, la multiplication avec <b>×</b>. Tu peux écrire <span class="math">2x</span> sans signe de multiplication. Mets des parenthèses : <span class="math">(x − 7)(x − 17)</span>, <span class="math">4(x − 4)² − 36</span>.</p>
+      <summary>Comment recopier une copie ?</summary>
+      <p>Une ligne de la page = une ligne de la copie. Tu peux écrire plusieurs égalités sur la même ligne, comme <span class="math">x² − 144 − 25 = x² − 169</span>, et le « f(x) = » du début est accepté. Le carré s'écrit avec la touche <b><i>x</i>²</b>, la multiplication avec <b>×</b> (tu peux écrire <span class="math">5x</span> sans signe). Mets des parenthèses : <span class="math">(x − 7)(x − 17)</span>.</p>
+      <p>Cet outil vérifie les <b>calculs de transformation</b> (développer, factoriser, réduire). Pour une copie qui résout une équation, comme celle de Hugo ou de l'assistant IA, teste la solution oubliée en la remplaçant dans l'équation de départ, ou utilise l'onglet « Mes solutions ».</p>
     </details>
   </div>
 </section>
@@ -262,7 +291,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:700}
     <p class="lead">Choisis une équation, écris les solutions que tu as trouvées, séparées par « ; » ou « ou ». La page calcule f pour chacune et te dit si ça marche, sans te donner la réponse. S'il n'y a aucune solution, écris « aucune ».</p>
     <div class="eqrow">
       <div class="field"><label for="eq">Équation</label><select id="eq"></select></div>
-      <div class="field"><label for="sol">Mes solutions</label><input type="text" id="sol" autocomplete="off" spellcheck="false" placeholder="par exemple : 3 ; 8"></div>
+      <div class="field"><label for="sol">Mes solutions</label><input type="text" id="sol" autocomplete="off" spellcheck="false" placeholder="par exemple : 2 ; 7"></div>
       <button id="sol-ok" class="primary" type="button">Vérifier</button>
     </div>
     <div id="sol-out" role="status" aria-live="polite"></div>
@@ -274,30 +303,123 @@ summary{cursor:pointer;color:var(--blue);font-weight:700}
 </div>
 
 <script>
-const PAIRS = {"1":[9,6],"2":[9,4],"3":[11,2],"4":[12,3],"5":[10,4],"6":[12,5],"7":[5,3],"8":[10,2],"9":[7,5],"10":[4,2],"11":[8,3],"12":[8,5],"13":[8,4],"14":[5,4],"15":[9,5],"16":[7,3],"17":[6,4],"18":[7,4],"19":[12,2],"20":[7,2],"21":[8,2],"22":[9,3],"23":[10,6],"24":[11,6],"25":[11,5],"26":[6,5],"27":[5,2],"28":[4,3],"29":[8,6],"30":[3,2],"31":[12,6],"32":[10,5],"33":[11,3],"34":[10,3],"35":[7,6],"36":[6,2],"37":[12,4],"38":[11,4],"39":[9,2],"40":[6,3]};
+const PAIRS = {"1":[3,7,2],"2":[3,8,5],"3":[2,6,3],"4":[2,4,1],"5":[2,5,1],"6":[2,3,2],"7":[4,6,2],"8":[4,7,1],"9":[3,4,3],"10":[3,3,1],"11":[2,3,1],"12":[3,4,2],"13":[4,5,2],"14":[2,8,3],"15":[3,7,1],"16":[4,4,3],"17":[4,5,1],"18":[2,6,1],"19":[3,3,2],"20":[4,4,1],"21":[3,5,2],"22":[4,8,2],"23":[3,5,1],"24":[2,8,4],"25":[2,5,4],"26":[2,6,4],"27":[2,8,6],"28":[4,6,3],"29":[2,4,3],"30":[2,7,5],"31":[3,8,4],"32":[4,7,4],"33":[2,5,2],"34":[4,7,5],"35":[3,6,5],"36":[3,7,6],"37":[4,8,4],"38":[3,8,7],"39":[4,3,2],"40":[4,5,3]};
 const DEMO_N = 6;
 const SAVE_KEY = "atelier-calcul-litteral-n";
 const NAMES = {canon:"forme canonique", dev:"forme développée", fact:"forme factorisée"};
 
+
+/* ---------- écrans de calculatrice (TI-83 Premium CE, valeurs calculées par la page) ---------- */
+/* Écrans TI-83 Premium CE en SVG vectoriel (coordonnées de l'écran 320 x 240) */
+(function(root){
+const FONT="'TIMono','DejaVu Sans Mono','Consolas','Menlo','Courier New',monospace";
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function bezel(inner,id){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" role="img" aria-label="${id}" style="width:100%;height:auto;display:block;font-family:${FONT}" text-rendering="geometricPrecision">
+  <rect width="340" height="300" rx="18" fill="#0e0e0e"/>
+  <text x="326" y="31" text-anchor="end" fill="#f2f2f2" style="font-family:Helvetica,Arial,sans-serif"><tspan font-size="17" font-weight="700">TI-83</tspan><tspan font-size="17" font-weight="300" dx="4">Premium CE</tspan></text>
+  <g transform="translate(10,46)"><rect width="320" height="240" fill="#fff"/>${inner}</g></svg>`;
+}
+function status(l2){
+  return `<rect width="320" height="29" fill="#585b57"/>
+  <text x="3" y="13" fill="#fff" font-size="13.3" font-weight="700">NORMAL FLOTT AUTO RÉEL RAD MP</text>
+  ${l2?`<text x="3" y="27" fill="#fff" font-size="13.3" font-weight="700">${l2}</text>`:''}
+  <rect x="301.5" y="5" width="9" height="17" rx="1" fill="none" stroke="#e8e8e8" stroke-width="1.6"/><rect x="303.5" y="8.5" width="5" height="11" fill="#17a317"/>`;
+}
+const COL=['#1f3fff','#ff1a1a','#111','#ff22ff','#12a312','#ff9a1f','#b22b0e','#1f3fff','#ff1a1a'];
+function yeq(exprs){
+  let s=status('');
+  s+=`<g font-size="13.6" font-weight="700" fill="#111"><text x="13" y="47">Graph1</text><text x="81" y="47">Graph2</text><text x="149" y="47">Graph3</text></g>`;
+  for(let k=0;k<9;k++){
+    const c=65+20*k, e=exprs[k];
+    s+=`<rect x="3" y="${c-6}" width="8" height="12" fill="${COL[k]}"/>
+    <path d="M14 ${c-8}L23 ${c+7}" stroke="#111" stroke-width="3.2" stroke-linecap="butt"/>
+    <text x="27" y="${c+6}" font-size="17" font-weight="700" fill="#111">Y</text>
+    <text x="37.5" y="${c+10}" font-size="10.5" font-weight="700" fill="#111">${k+1}</text>`;
+    if(e!=null&&e!==''){
+      s+=`<rect x="49.5" y="${c-8}" width="11.5" height="16" fill="#111"/><text x="50.7" y="${c+6}" font-size="17" font-weight="700" fill="#fff">=</text>
+      <text x="63.5" y="${c+6}" font-size="17" font-weight="700" fill="#111"${e.length>24?' textLength="252" lengthAdjust="spacingAndGlyphs"':''}>${esc(e)}</text>`;
+    } else s+=`<text x="50.7" y="${c+6}" font-size="17" font-weight="700" fill="#111">=</text>`;
+  }
+  return bezel(s,'Éditeur Y= de la TI-83 Premium CE');
+}
+function table(cols,opt){
+  opt=opt||{}; const n=opt.rows||11, x0=opt.start||0, step=opt.step||1;
+  const colX=[0,62.6,122.8,183,243,303.5];
+  let s=status('APP SUR ▸ POUR ΔTbl');
+  // en-têtes et grille
+  s+=`<rect x="0" y="29" width="320" height="16" fill="#fff"/>`;
+  s+=`<text x="31.3" y="42" text-anchor="middle" font-size="16" fill="#111" font-weight="400">X</text>`;
+  cols.forEach((c,j)=>{
+    const cx=(colX[j+1]+colX[j+2])/2;
+    s+=`<text x="${cx-4}" y="41.5" text-anchor="middle" font-size="16" fill="${c.color}" font-weight="400">Y</text><text x="${cx+3}" y="43.6" font-size="9.5" font-weight="700" fill="${c.color}">${c.n}</text>`;
+  });
+  for(let r=0;r<n;r++){
+    const cy=55.3+14*r;
+    s+=`<line x1="0" x2="320" y1="${cy+7}" y2="${cy+7}" stroke="#e4e4e4" stroke-width="0.8"/>`;
+  }
+  const cur=opt.cursor==null?0:opt.cursor;
+  for(let r=0;r<n;r++){
+    const cy=55.3+14*r, xv=x0+step*r;
+    if(r===cur) s+=`<rect x="0" y="${cy-6.5}" width="62" height="14" fill="#111"/>`;
+    s+=`<text x="11" y="${cy+4}" font-size="12.2" font-weight="700" fill="${r===cur?'#fff':'#111'}" textLength="${String(xv).length*7.1}" lengthAdjust="spacingAndGlyphs">${xv}</text>`;
+    cols.forEach((c,j)=>{
+      const v=c.values[r]; if(v==null) return;
+      s+=`<text x="${colX[j+1]+9}" y="${cy+4}" font-size="12.2" font-weight="700" fill="${c.color}" textLength="${String(v).length*7.1}" lengthAdjust="spacingAndGlyphs">${esc(v)}</text>`;
+    });
+  }
+  colX.slice(1).forEach(x=>{s+=`<rect x="${x-1}" y="29" width="2" height="173" fill="#111"/>`;});
+  s+=`<rect x="0" y="44" width="320" height="2" fill="#111"/><rect x="0" y="201" width="320" height="2.4" fill="#111"/>`;
+  s+=`<text x="2" y="231" font-size="17" fill="#111">${esc(opt.bottom||'X=0')}</text>`;
+  return bezel(s,'Tableau de valeurs de la TI-83 Premium CE');
+}
+root.TI={yeq,table};
+})(typeof window!=='undefined'?window:globalThis);
+
+function toTI(str){ return str.replace(/\s+/g,"").replace(/x/g,"X").replace(/×/g,"*").replace(/÷/g,"/").replace(/³/g,"^3"); }
+function tiNum(v){ if(!Number.isFinite(v)) return "ERREUR"; let r=Math.round(v*1e5)/1e5; return fmt(r); }
+function hideTI(){ const b=$("ti-block"); if(b){ b.hidden=true; b.innerHTML=""; } }
+function renderTI(ea,eb,A,B){
+  const b=$("ti-block"); if(!b) return;
+  const xs=[...Array(11).keys()];
+  const yeqSvg = TI.yeq([toTI(ea),toTI(eb)]);
+  const tabSvg = TI.table([
+      {n:1,color:"#0000ff",values:xs.map(x=>tiNum(A(x)))},
+      {n:2,color:"#ff0000",values:xs.map(x=>tiNum(B(x)))}], {rows:11,start:0,step:1,cursor:0,bottom:"X=0"});
+  b.innerHTML = `<div class="ti"><h3>Et sur ta calculatrice (TI-83 Premium CE)</h3>
+    <p class="lead">Tu peux refaire le test avec ta calculatrice : la ligne ① et la ligne fausse, côte à côte.</p>
+    <div class="tigrid">
+      <figure><div class="st">1. Écris la ligne ① dans Y1 et la ligne fausse dans Y2</div>
+        <div class="tx">Touche <kbd>f(x)</kbd>. Pour <i>x</i> : <kbd>X,T,θ,n</kbd> · pour le carré : <kbd><i>x</i>²</kbd> · pour le moins : <kbd>−</kbd> (pas la touche <kbd>(−)</kbd>).</div>
+        ${yeqSvg}</figure>
+      <figure><div class="st">2. Affiche le tableau de valeurs</div>
+        <div class="tx">Touches <kbd class="sec">2nde</kbd> puis <kbd>graphe</kbd>. Compare la colonne bleue (Y1, ligne ①) et la colonne rouge (Y2, ligne fausse), ligne par ligne.</div>
+        ${tabSvg}</figure>
+    </div>
+    <p class="note">Pour choisir les valeurs de X affichées : <kbd class="sec">2nde</kbd> puis <kbd>fenêtre</kbd> (déf table).</p>
+    <div class="tinote"><b>Une seule ligne différente</b> prouve que l'égalité est fausse. Cherche une ligne où les deux colonnes ne sont pas pareilles : c'est ton test pour la copie.</div></div>`;
+  b.hidden=false;
+}
+
 /* ---------- état (aussi conservé quand la page est republiée) ---------- */
 const S = {n:null, tab:"fonction", view:"full", three:true, zeros:true, vertex:true, yint:true, ortho:false,
-           x:5, ea:"", eb:"", eq:"0", sol:""};
-let P = null;           // paramètres de la fonction : {h,k,k2,a,b,c,th}
+           x:5, lines:["","","",""], ex:-1, eq:"0", sol:""};
+let P = null;           // paramètres de la fonction : {a,h,k,c,d,t,z1,z2,th}
 let quizState = null;
 
 const $ = id => document.getElementById(id);
 const minus = s => String(s).replace(/-/g,"−");
 function fmt(v){ const r = Math.round(v*1e6)/1e6; return minus(String(r).replace(".",",")); }
-function params(n){ const [h,k] = PAIRS[n]; return {h,k,k2:k*k,a:h-k,b:h+k,c:h*h-k*k,th:2*h}; }
+function params(n){ const [a,h,k] = PAIRS[n]; return {a,h,k,c:a*k*k,d:a*(h*h-k*k),t:2*a*h,z1:h-k,z2:h+k,th:2*h}; }
 const sgn = (v,pre="x") => v>=0 ? `${pre} − ${v}` : `${pre} + ${-v}`;
 function exprs(){
-  const {h,k2,th,c,a,b} = P;
-  return {canon:`(x − ${h})² − ${k2}`, dev:`x² − ${th}x + ${c}`, fact:`(x − ${a})(x − ${b})`};
+  const {a,h,c,t,d,z1,z2} = P;
+  return {canon:`${a}(x − ${h})² − ${c}`, dev:`${a}x² − ${t}x + ${d}`, fact:`${a}(x − ${z1})(x − ${z2})`};
 }
 const fn = {
-  canon:x=>(x-P.h)**2-P.k2,
-  dev:x=>x*x-P.th*x+P.c,
-  fact:x=>(x-P.a)*(x-P.b)
+  canon:x=>P.a*(x-P.h)**2-P.c,
+  dev:x=>P.a*x*x-P.t*x+P.d,
+  fact:x=>P.a*(x-P.z1)*(x-P.z2)
 };
 const f = x => fn.canon(x);
 function snap(){ try{ window.claude?.hot?.snapshot(()=>JSON.parse(JSON.stringify(S))); }catch(e){} }
@@ -318,7 +440,7 @@ function submitNumber(){
   if(!Number.isInteger(v) || v<1 || v>40){ err.hidden=false; err.textContent="Entre un nombre entier entre 1 et 40 (ton numéro de liste)."; return; }
   err.hidden=true;
   try{ localStorage.setItem(SAVE_KEY, String(v)); }catch(e){}
-  S.n=v; S.eb=""; S.ea=""; S.sol=""; resetTesteur();
+  S.n=v; S.sol=""; resetTesteur();
   applyNumber(v,true); save();
 }
 
@@ -339,22 +461,20 @@ function showTab(name){
 function buildForms(){
   const e = exprs();
   $("forms").innerHTML = `
-   <div class="form canon"><div class="name">Forme canonique</div><div class="expr">f(x) = ${e.canon}</div><div class="see">Se lit : le point le plus bas, <span class="math">(${P.h} ; −${P.k2})</span>.</div></div>
-   <div class="form dev"><div class="name">Forme développée</div><div class="expr">f(x) = ${e.dev}</div><div class="see">Se lit : la courbe coupe l'axe des ordonnées en <span class="math">(0 ; ${P.c})</span>.</div></div>
-   <div class="form fact"><div class="name">Forme factorisée</div><div class="expr">f(x) = ${e.fact}</div><div class="see">Se lit : les zéros <span class="math">${P.a}</span> et <span class="math">${P.b}</span>, où la courbe coupe l'axe des abscisses.</div></div>`;
+   <div class="form canon"><div class="name">Forme canonique</div><div class="expr">f(x) = ${e.canon}</div><div class="see">Se lit : le point le plus bas, <span class="math">(${P.h} ; −${P.c})</span>.</div></div>
+   <div class="form dev"><div class="name">Forme développée</div><div class="expr">f(x) = ${e.dev}</div><div class="see">Se lit : la courbe coupe l'axe des ordonnées en <span class="math">(0 ; ${P.d})</span>.</div></div>
+   <div class="form fact"><div class="name">Forme factorisée</div><div class="expr">f(x) = ${e.fact}</div><div class="see">Se lit : les zéros <span class="math">${P.z1}</span> et <span class="math">${P.z2}</span>, où la courbe coupe l'axe des abscisses.</div></div>`;
   const xs = $("xs"); xs.max = P.th+2; xs.min = -2;
   if(S.x>P.th+2 || S.x<-2) S.x = Math.min(P.th, 5);
   xs.value = S.x;
   buildEval();
 }
 function buildEval(){
-  const x = S.x, {h,k2,th,c,a,b} = P;
-  const xx = x<0 ? `(${minus(x)})` : x;
-  const t1 = `(${xx} − ${h})² − ${k2}`;
+  const x = S.x, {a,h,c,t,d,z1,z2} = P;
   const sub = (v) => v<0?`(${minus(v)})`:`${v}`;
-  const canon = `(${sub(x)} − ${h})² − ${k2}`;
-  const dev = `${sub(x)}² − ${th} × ${sub(x)} + ${c}`;
-  const fact = `(${sub(x)} − ${a})(${sub(x)} − ${b})`;
+  const canon = `${a}(${sub(x)} − ${h})² − ${c}`;
+  const dev = `${a} × ${sub(x)}² − ${t} × ${sub(x)} + ${d}`;
+  const fact = `${a}(${sub(x)} − ${z1})(${sub(x)} − ${z2})`;
   const r = fmt(f(x));
   $("xs-out").textContent = "x = "+minus(x);
   $("ev").innerHTML = `
@@ -372,9 +492,10 @@ function niceStep(span, px){
   return 100;
 }
 function windowFor(){
-  const {h,k,k2,a,b,c,th} = P;
-  if(S.view==="vertex") return {x0:a-3, x1:b+3, y0:-k2-3, y1:6*k+10};
-  return {x0:-1, x1:th+1, y0:-k2-Math.max(3,Math.round(0.12*(c+k2))), y1:c+Math.max(5,Math.round(c*0.1))};
+  const {a,h,k,c,d,th} = P;
+  const win = (x0,x1,top)=>({x0,x1, y0:-c-Math.max(4,Math.round(0.13*(top+c))), y1:top+Math.max(5,Math.round(top*0.04))});
+  if(S.view==="vertex") return win(h-k-3, h+k+3, a*(6*k+9)-0);
+  return win(-1, th+1, a*(h+1)*(h+1)-c);
 }
 function drawPlot(){
   const cv = $("plot"); if(!cv || $("p-fonction").hidden) return;
@@ -426,9 +547,9 @@ function drawPlot(){
   g.restore(); g.globalAlpha=1; g.setLineDash([]);
   // points remarquables
   const pts=[];
-  if(S.zeros){ pts.push([P.a,0,col.cf,`(${P.a} ; 0)`,"above"],[P.b,0,col.cf,`(${P.b} ; 0)`,"above"]); }
-  if(S.vertex) pts.push([P.h,-P.k2,col.cc,`(${P.h} ; −${P.k2})`,"below"]);
-  if(S.yint) pts.push([0,P.c,col.cd,`(0 ; ${P.c})`,"right"]);
+  if(S.zeros){ pts.push([P.z1,0,col.cf,`(${P.z1} ; 0)`,"above"],[P.z2,0,col.cf,`(${P.z2} ; 0)`,"above"]); }
+  if(S.vertex) pts.push([P.h,-P.c,col.cc,`(${P.h} ; −${P.c})`,"below"]);
+  if(S.yint) pts.push([0,P.d,col.cd,`(0 ; ${P.d})`,"right"]);
   g.font = "bold 13px "+cssVar("--font-body");
   for(const [x,y,c,label,pos] of pts){
     const px=X(x), py=Y(y);
@@ -447,7 +568,7 @@ function drawPlot(){
   if(mx>=padL && mx<=padL+pw && my>=padT && my<=padT+ph){
     g.fillStyle=col.red; g.strokeStyle=col.bg; g.lineWidth=2.5; g.beginPath(); g.arc(mx,my,5.5,0,Math.PI*2); g.fill(); g.stroke();
   }
-  $("plot-desc").textContent = `Courbe de f : elle coupe l'axe des abscisses en ${P.a} et ${P.b}, son point le plus bas est (${P.h} ; −${P.k2}) et elle coupe l'axe des ordonnées en (0 ; ${P.c}). Le point rouge correspond à x = ${S.x}.`;
+  $("plot-desc").textContent = `Courbe de f : elle coupe l'axe des abscisses en ${P.z1} et ${P.z2}, son point le plus bas est (${P.h} ; −${P.c}) et elle coupe l'axe des ordonnées en (0 ; ${P.d}). Le point rouge correspond à x = ${S.x}.`;
   $("plot-warn").textContent = S.ortho
     ? "Repère orthonormé : les deux axes ont la même échelle, la courbe est donc plus fine mais sa forme est la vraie."
     : "Attention : l'échelle de l'axe des x et celle de l'axe des y sont différentes (ça rend la courbe plus large qu'elle ne l'est). Coche « Repère orthonormé » pour les égaliser.";
@@ -508,24 +629,37 @@ function parseExpr(str){
   if(p<T.length) throw new Error("je ne comprends pas la fin de l'expression");
   return e;
 }
-function resetTesteur(){ $("ea").value=""; $("eb").value=""; }
-function buildPresets(){
-  const e=exprs();
-  const mk=(lab,val)=>`<button type="button" class="ghost" data-fill="${val}">${lab}</button>`;
-  const asText=s=>s;
-  $("presets").innerHTML = `<span style="align-self:center;color:var(--muted)">Mettre dans A :</span>`
-     + [["canonique",e.canon],["développée",e.dev],["factorisée",e.fact]].map(([l,v])=>mk(l,asText(v))).join("")
-     + `<span style="align-self:center;color:var(--muted);margin-left:8px">dans B :</span>`
-     + [["canonique",e.canon],["développée",e.dev],["factorisée",e.fact]].map(([l,v])=>`<button type="button" class="ghost" data-fillb="${asText(v)}">${l}</button>`).join("");
-}
+const CIRC="①②③④⑤⑥⑦⑧", MAXL=8;
+function resetTesteur(){ S.lines=["","","",""]; S.ex=-1; }
 const EXAMPLES = [
-  {a:"(x − 12)² − 25", b:"x² − 12² − 25", t:"Léa développe (x − 12)² − 25 et écrit x² − 12² − 25."},
-  {a:"(x − 7)(x − 17)", b:"x² − 17x − 7x − 119", t:"Inès développe (x − 7)(x − 17) et écrit x² − 17x − 7x − 119."},
-  {a:"4(x − 4)² − 36", b:"(4x − 16)² − 36", t:"Tom écrit que 4(x − 4)² − 36 est égal à (4x − 16)² − 36."},
-  {a:"(x − 7)(x − 17)", b:"x² − 24x + 119", t:"Un développement correct : (x − 7)(x − 17) = x² − 24x + 119."}
+  {who:"Léa", ini:"L", col:"blue", f:"(x − 12)² − 25", lines:["f(x) = (x − 12)² − 25","x² − 12² − 25","x² − 144 − 25 = x² − 169","(x − 13)(x + 13)"]},
+  {who:"Inès", ini:"I", col:"orange", f:"(x − 7)(x − 17)", lines:["(x − 7)(x − 17) = x² − 17x − 7x + (−7) × (−17)","x² − 24x − 119",""]},
+  {who:"Tom", ini:"T", col:"red", f:"5(x − 2)² − 20", lines:["f(x) = 5(x − 2)² − 20","(5x − 10)² − 20","25x² − 100x + 100 − 20","25x² − 100x + 80"]},
+  {who:"Une copie juste", ini:"✓", col:"green", f:"5(x − 2)² − 20", lines:["f(x) = 5(x − 2)² − 20","5(x² − 4x + 4) − 20","5x² − 20x + 20 − 20","5x² − 20x"]}
 ];
 function buildExamples(){
-  $("exlist").innerHTML = EXAMPLES.map((e,i)=>`<button type="button" data-ex="${i}">${e.t}</button>`).join("");
+  $("exlist").innerHTML = EXAMPLES.map((e,i)=>`<button type="button" data-ex="${i}" class="${S.ex===i?"on":""}"><span class="who"><span class="av" style="background:var(--${e.col}-soft);color:var(--${e.col})">${e.ini}</span>${e.who}</span><span class="fx">${e.f}</span></button>`).join("");
+}
+function buildPresets(){
+  const e=exprs();
+  $("presets").innerHTML = [["canonique",e.canon],["développée",e.dev],["factorisée",e.fact]]
+    .map(([l,v])=>`<button type="button" class="ghost" data-start="${v}">${l}</button>`).join("");
+}
+function splitFirst(t){ const k=t.indexOf("="); return k<0 ? ["f(x)", t.trim()] : [t.slice(0,k).trim(), t.slice(k+1).trim()]; }
+function sizeLab(el){ el.style.width=Math.max(4,el.value.length+1)+"ch"; }
+function buildPaper(){
+  while(S.lines.length<3) S.lines.push("");
+  $("paper").innerHTML = S.lines.map((t,i)=>`<div class="ln" data-i="${i}"><span class="n">${CIRC[i]}</span>`
+    + (i===0 ? `<input type="text" class="lab0" autocomplete="off" spellcheck="false" aria-label="Début de la ligne 1" placeholder="f(x)">` : `<span></span>`)
+    + `<span class="l">=</span><input type="text" class="lnin" autocomplete="off" spellcheck="false" aria-label="Ligne ${i+1}" placeholder="${i?"":"(x − 12)² − 25"}"><span class="ck" aria-hidden="true"></span></div>`).join("");
+  const rows=[...$("paper").querySelectorAll(".ln")];
+  rows.forEach((r,i)=>{
+    const ex=r.querySelector(".lnin");
+    if(i===0){ const [lab,rest]=S.lines[0].trim()? splitFirst(S.lines[0]) : ["",""]; const lb=r.querySelector(".lab0"); lb.value=lab; sizeLab(lb); ex.value=rest; }
+    else ex.value=S.lines[i]||"";
+  });
+  $("rm-line").disabled = S.lines.length<=3; $("add-line").disabled = S.lines.length>=MAXL;
+  lastField=null; correct();
 }
 /* écriture « formule » : ^2 devient ², * devient ×, - devient − */
 const SUP = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
@@ -536,55 +670,76 @@ function normField(el){
 }
 let lastField=null;
 function insertAtCaret(txt){
-  const el=lastField||$("ea"); el.focus();
+  const el=lastField||$("paper").querySelector("input"); el.focus();
   const a=el.selectionStart??el.value.length, b=el.selectionEnd??a;
   el.value=el.value.slice(0,a)+txt+el.value.slice(b);
   const np=a+txt.length; el.setSelectionRange(np,np);
-  runTest();
+  correct();
 }
-function runTest(){
-  normField($("ea")); normField($("eb"));
-  S.ea=$("ea").value; S.eb=$("eb").value; save();
-  const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  $("pva").textContent=S.ea.trim()?"Je lis : "+S.ea:""; $("pvb").textContent=S.eb.trim()?"Je lis : "+S.eb:"";
-  const v=$("verdict"), tb=$("test-table");
-  if(!S.ea.trim() && !S.eb.trim()){ v.innerHTML=`<div class="verdict err">Écris deux expressions, ou charge-en une avec les boutons ci-dessus.<span class="d">Exemple : A = (x − 12)² − 25 et B = x² − 24x + 119.</span></div>`; tb.innerHTML=""; return; }
-  let A,B;
-  try{ A=parseExpr(S.ea); }catch(e){ v.innerHTML=`<div class="verdict err">Expression A : ${e.message}.<span class="d">Utilise les touches sous les champs (par exemple x² ou ×) et vérifie les parenthèses.</span></div>`; tb.innerHTML=""; return; }
-  try{ B=parseExpr(S.eb); }catch(e){ v.innerHTML=`<div class="verdict err">Expression B : ${e.message}.<span class="d">Utilise les touches sous les champs (par exemple x² ou ×) et vérifie les parenthèses.</span></div>`; tb.innerHTML=""; return; }
+function partsOf(text){
+  return text.split("=").map(u=>u.trim()).filter(u=>u && !/^f\s*\(\s*x\s*\)$/i.test(u));
+}
+function correct(){
+  const rows0=[...$("paper").querySelectorAll(".ln")];
+  rows0.forEach(r=>{ r.querySelectorAll("input").forEach(el=>normField(el)); const lb=r.querySelector(".lab0"); if(lb) sizeLab(lb); });
+  S.lines=rows0.map((r,i)=>{ const ex=r.querySelector(".lnin").value; if(i===0){ const lab=r.querySelector(".lab0").value.trim(); return (lab||ex.trim()) ? lab+" = "+ex : ""; } return ex; }); save();
+  const rows=[...$("paper").querySelectorAll(".ln")];
+  rows.forEach(r=>{ r.classList.remove("bad"); const c=r.querySelector(".ck"); c.className="ck"; c.textContent=""; c.removeAttribute("title"); });
+  const v=$("verdict"); hideTI();
+  const filled=S.lines.map((t,i)=>({t,i,parts:partsOf(t)})).filter(r=>r.parts.length);
+  if(!filled.length){ v.innerHTML=`<div class="verdict err">Charge une copie avec les cartes ci-dessus, ou écris la première ligne.<span class="d">Exemple : ligne ① <b>f(x) = (x − 12)² − 25</b>, puis ligne ② <b>x² − 12² − 25</b>.</span></div>`; return; }
+  const set=(i,cls,txt,title)=>{ const c=rows[i].querySelector(".ck"); c.className="ck "+cls; c.textContent=txt; if(title) c.title=title; };
+  if(filled[0].i!==0){ v.innerHTML=`<div class="verdict err">Commence par la ligne ①.<span class="d">La ligne ① est la ligne de départ : les autres sont comparées à elle.</span></div>`; return; }
+  let ref;
+  try{ ref=parseExpr(filled[0].parts[0]); }catch(e){ set(0,"qq","?",e.message); v.innerHTML=`<div class="verdict err">Ligne ① : ${e.message}.<span class="d">Utilise les touches sous le cahier (par exemple x² ou ×) et vérifie les parenthèses.</span></div>`; return; }
   const xs=[]; for(let i=-10;i<=10;i++) xs.push(i); xs.push(-2.5,0.5,1.5,3.5);
   const same=(u,w)=> Math.abs(u-w) <= 1e-9*Math.max(1,Math.abs(u),Math.abs(w));
-  const bad = xs.filter(x=>!same(A(x),B(x)));
-  const show=[-2,-1,0,1,2,3];
-  if(bad.length){
-    // une valeur « parlante » : x = 0 si elle diffère, sinon la plus petite en valeur absolue
-    const pick = bad.includes(0)?0:bad.slice().sort((u,w)=>Math.abs(u)-Math.abs(w))[0];
-    if(!show.includes(pick)) show.push(pick);
-    v.innerHTML=`<div class="verdict ko">Les deux expressions ne sont pas égales.<span class="d">Preuve : pour x = ${fmt(pick)}, A donne ${fmt(A(pick))} et B donne ${fmt(B(pick))}. Ce seul exemple suffit.</span></div>`;
-  }else{
-    v.innerHTML=`<div class="verdict ok">Les deux expressions donnent le même résultat pour toutes les valeurs testées (${xs.length} valeurs) : elles sont égales.<span class="d">Un test ne remplace pas un calcul, mais pour des expressions de ce type, c'est un excellent contrôle.</span></div>`;
+  let first=null, problem=null, nbOk=0, total=0;
+  for(const r of filled){
+    let rowBad=null, rowErr=null;
+    r.parts.forEach((txt,j)=>{
+      if(r.i===0 && j===0) return;
+      let g; try{ g=parseExpr(txt); }catch(e){ if(!rowErr) rowErr={msg:e.message}; return; }
+      const bad=xs.filter(x=>!same(ref(x),g(x)));
+      if(bad.length && !rowBad){ const pick=bad.includes(0)?0:bad.slice().sort((u,w)=>Math.abs(u)-Math.abs(w))[0]; rowBad={txt,g,pick}; }
+    });
+    if(rowErr){ set(r.i,"qq","?",rowErr.msg); if(!problem) problem={i:r.i,msg:rowErr.msg}; }
+    else if(rowBad){ set(r.i,"ko","✗"); if(!first) first={i:r.i,...rowBad}; }
+    else { set(r.i,"ok","✓"); nbOk++; }
+    total++;
   }
-  show.sort((u,w)=>u-w);
-  tb.innerHTML = `<tr><th>x</th>${show.map(x=>`<th class="math">${fmt(x)}</th>`).join("")}</tr>`
-    + `<tr><th>A(x)</th>${show.map(x=>`<td class="math">${fmt(A(x))}</td>`).join("")}</tr>`
-    + `<tr><th>B(x)</th>${show.map(x=>`<td class="math ${same(A(x),B(x))?"same":"diff"}">${fmt(B(x))}</td>`).join("")}</tr>`;
+  const firstRowWrong = first && (!problem || first.i<problem.i);
+  if(firstRowWrong){
+    rows[first.i].classList.add("bad");
+    const L=CIRC[first.i], R=filled[0].parts[0].trim();
+    v.innerHTML=`<div class="verdict ko">Première ligne fausse : la ligne ${L}.<span class="d">Test <b><i>x</i> = ${fmt(first.pick)}</b> : la ligne ① donne <b>${fmt(ref(first.pick))}</b>, la ligne ${L} donne <b>${fmt(first.g(first.pick))}</b>. Les deux devraient être égales : une seule valeur différente suffit pour le prouver.</span></div>
+      <div class="todo"><b>À écrire sur ta copie :</b><ol><li>ton test (comme ci-dessus) ;</li><li>la nature de l'erreur : que s'est-il passé entre la ligne ${CIRC[Math.max(first.i-1,0)]} et la ligne ${L} ?</li><li>la ligne corrigée.</li></ol></div>`;
+    renderTI(R,first.txt,ref,first.g);
+  }else if(problem){
+    v.innerHTML=`<div class="verdict err">Ligne ${CIRC[problem.i]} : ${problem.msg}.<span class="d">Utilise les touches sous le cahier (par exemple x² ou ×) et vérifie les parenthèses. La correction reprend dès que la ligne est lisible.</span></div>`;
+  }else if(total>1 || filled[0].parts.length>1){
+    v.innerHTML=`<div class="verdict ok">Toutes les lignes sont égales à la ligne ①.<span class="d">Aucune erreur trouvée sur les ${xs.length} valeurs testées. Un test ne remplace pas un raisonnement, mais c'est un excellent contrôle.</span></div>`;
+  }else{
+    v.innerHTML=`<div class="verdict err">Écris au moins une deuxième ligne.<span class="d">Chaque ligne est comparée à la ligne ①.</span></div>`;
+  }
 }
+function loadLines(lines){ S.lines=lines.slice(); buildPaper(); }
 
 /* ====================== 3. Quelle écriture ====================== */
 function questionBank(){
-  const {h,k,k2,a,b,c,th} = P;
-  const m = 2*k+1, r = k+1;
+  const {a,h,k,c,d,t,z1,z2,th} = P;
+  const m = a*(2*k+1), r = k+1;
   return [
-   {q:`Résoudre l'équation f(x) = 0`, ans:"fact", why:`On obtient un produit nul : (x − ${a})(x − ${b}) = 0. Un produit est nul si l'un de ses facteurs est nul, donc x = ${a} ou x = ${b}.`},
-   {q:`Calculer f(0)`, ans:"dev", why:`Avec x = 0, tous les termes en x disparaissent : il reste la constante ${c}. Avec la forme développée, f(0) se lit sans calcul.`},
-   {q:`Résoudre l'équation f(x) = −${k2}`, ans:"canon", why:`(x − ${h})² − ${k2} = −${k2} devient (x − ${h})² = 0 : un carré isolé égal à 0, donc x = ${h}.`},
-   {q:`Résoudre l'équation f(x) = ${c}`, ans:"dev", why:`${c} est la constante de la forme développée : x² − ${th}x + ${c} = ${c} donne x² − ${th}x = 0, puis x(x − ${th}) = 0, donc x = 0 ou x = ${th}.`},
-   {q:`Calculer f(${h})`, ans:"canon", why:`Pour x = ${h}, le terme (x − ${h})² vaut 0 : il reste −${k2}. Avec les autres écritures il faudrait faire plus de calculs.`},
-   {q:`Calculer f(${a})`, ans:"fact", why:`Pour x = ${a}, le facteur (x − ${a}) vaut 0, donc le produit est 0 : f(${a}) = 0.`},
-   {q:`Trouver le minimum de f`, ans:"canon", why:`Un carré est toujours positif ou nul, donc (x − ${h})² ≥ 0 et f(x) ≥ −${k2}. Le minimum −${k2} est atteint pour x = ${h}.`},
-   {q:`Trouver où la courbe coupe l'axe des abscisses`, ans:"fact", why:`Ce sont les points où f(x) = 0. La forme factorisée donne directement les zéros ${a} et ${b}.`},
-   {q:`Trouver où la courbe coupe l'axe des ordonnées`, ans:"dev", why:`C'est le point d'abscisse 0 : son ordonnée est f(0), c'est-à-dire la constante ${c} de la forme développée.`},
-   {q:`Résoudre l'équation f(x) = ${m}`, ans:"canon", why:`(x − ${h})² − ${k2} = ${m} donne (x − ${h})² = ${m+k2}, soit (x − ${h})² = ${r}². On obtient x − ${h} = ${r} ou x − ${h} = −${r} : x = ${h+r} ou x = ${h-r}.`}
+   {q:`Résoudre l'équation f(x) = 0`, ans:"fact", why:`On obtient un produit nul : ${a}(x − ${z1})(x − ${z2}) = 0. Un produit est nul si l'un de ses facteurs est nul, et ${a} n'est pas nul : x = ${z1} ou x = ${z2}.`},
+   {q:`Calculer f(0)`, ans:"dev", why:`Avec x = 0, tous les termes en x disparaissent : il reste la constante ${d}. Avec la forme développée, f(0) se lit sans calcul.`},
+   {q:`Résoudre l'équation f(x) = −${c}`, ans:"canon", why:`${a}(x − ${h})² − ${c} = −${c} devient ${a}(x − ${h})² = 0 : un carré multiplié par ${a} est nul seulement si le carré est nul, donc x = ${h}.`},
+   {q:`Résoudre l'équation f(x) = ${d}`, ans:"dev", why:`${d} est la constante de la forme développée : ${a}x² − ${t}x + ${d} = ${d} donne ${a}x² − ${t}x = 0, puis ${a}x(x − ${th}) = 0, donc x = 0 ou x = ${th}.`},
+   {q:`Calculer f(${h})`, ans:"canon", why:`Pour x = ${h}, le terme (x − ${h})² vaut 0 : il reste −${c}. Avec les autres écritures il faudrait faire plus de calculs.`},
+   {q:`Calculer f(${z1})`, ans:"fact", why:`Pour x = ${z1}, le facteur (x − ${z1}) vaut 0, donc le produit est 0 : f(${z1}) = 0.`},
+   {q:`Trouver le minimum de f`, ans:"canon", why:`Un carré est toujours positif ou nul, et ${a} est positif : ${a}(x − ${h})² ≥ 0, donc f(x) ≥ −${c}. Le minimum −${c} est atteint pour x = ${h}.`},
+   {q:`Trouver où la courbe coupe l'axe des abscisses`, ans:"fact", why:`Ce sont les points où f(x) = 0. La forme factorisée donne directement les zéros ${z1} et ${z2}.`},
+   {q:`Trouver où la courbe coupe l'axe des ordonnées`, ans:"dev", why:`C'est le point d'abscisse 0 : son ordonnée est f(0), c'est-à-dire la constante ${d} de la forme développée.`},
+   {q:`Résoudre l'équation f(x) = ${m}`, ans:"canon", why:`${a}(x − ${h})² − ${c} = ${m} donne ${a}(x − ${h})² = ${m+c}, soit (x − ${h})² = ${(m+c)/a}, c'est-à-dire (x − ${h})² = ${r}². On obtient x − ${h} = ${r} ou x − ${h} = −${r} : x = ${h+r} ou x = ${h-r}.`}
   ];
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -624,13 +779,13 @@ function renderQuiz(){
 
 /* ====================== 4. Solutions ====================== */
 function equations(){
-  const {k,k2,c} = P;
+  const {a,h,k,c,d} = P, m=a*(2*k+1);
   return [
-    {id:"0", label:"f(x) = 0", m:0, form:"fact", hint:`Cette équation fait apparaître un produit nul avec la forme factorisée : (x − …)(x − …) = 0.`},
-    {id:"1", label:`f(x) = −${k2}`, m:-k2, form:"canon", hint:`Écris la forme canonique : le −${k2} se simplifie des deux côtés et il reste un carré égal à 0.`},
-    {id:"2", label:`f(x) = ${c}`, m:c, form:"dev", hint:`${c} est la constante de la forme développée : elle se simplifie, puis on met x en facteur.`},
-    {id:"3", label:`f(x) = ${2*k+1}`, m:2*k+1, form:"canon", hint:`Avec la forme canonique, isole le carré : (x − ${P.h})² = un nombre. Ce nombre est le carré d'un entier.`},
-    {id:"4", label:`f(x) = −${k2+2}`, m:-(k2+2), form:"canon", hint:`Avec la forme canonique, tu obtiens un carré égal à un nombre négatif. Que peux-tu dire d'un carré ?`}
+    {id:"0", label:"f(x) = 0", m:0, form:"fact", hint:`Cette équation fait apparaître un produit nul avec la forme factorisée : ${a}(x − …)(x − …) = 0.`},
+    {id:"1", label:`f(x) = −${c}`, m:-c, form:"canon", hint:`Écris la forme canonique : le −${c} se simplifie des deux côtés et il reste ${a}(x − ${h})² = 0.`},
+    {id:"2", label:`f(x) = ${d}`, m:d, form:"dev", hint:`${d} est la constante de la forme développée : elle se simplifie, puis on met ${a}x en facteur.`},
+    {id:"3", label:`f(x) = ${m}`, m:m, form:"canon", hint:`Avec la forme canonique, isole le carré : divise par ${a}, tu obtiens (x − ${h})² = un nombre. Ce nombre est le carré d'un entier.`},
+    {id:"4", label:`f(x) = −${c+2}`, m:-(c+2), form:"canon", hint:`Avec la forme canonique, tu obtiens ${a}(x − ${h})² égal à un nombre négatif. Que peux-tu dire d'un carré ?`}
   ];
 }
 function buildEq(){
@@ -647,12 +802,12 @@ function parseNumber(tok){
 function checkSolutions(){
   S.eq=$("eq").value; S.sol=$("sol").value; save();
   const eq=equations().find(e=>e.id===S.eq), out=$("sol-out");
-  const D=eq.m+P.k2, expected = D<0?[]:D===0?[P.h]:[P.h-Math.sqrt(D), P.h+Math.sqrt(D)];
+  const D=(eq.m+P.c)/P.a, expected = D<0?[]:D===0?[P.h]:[P.h-Math.sqrt(D), P.h+Math.sqrt(D)];
   const raw=S.sol.trim().toLowerCase();
   if(!raw){ out.innerHTML=`<div class="verdict err">Écris tes solutions, ou « aucune ».</div>`; return; }
   if(/^(aucune?|pas de solution|auc|vide|∅)/.test(raw)){
     out.innerHTML = expected.length===0
-      ? `<div class="verdict ok">Oui : cette équation n'a aucune solution.<span class="d">Justification attendue : avec la forme canonique, (x − ${P.h})² serait égal à un nombre négatif, ce qui est impossible pour un carré.</span></div>`
+      ? `<div class="verdict ok">Oui : cette équation n'a aucune solution.<span class="d">Justification attendue : avec la forme canonique, ${P.a}(x − ${P.h})² serait égal à un nombre négatif, ce qui est impossible : un carré est positif ou nul.</span></div>`
       : `<div class="verdict ko">Cette équation a au moins une solution.<span class="d">Teste une valeur : calcule f(x) et compare avec ${fmt(eq.m)}.</span></div>`;
     return;
   }
@@ -682,10 +837,9 @@ function showHint(){
 /* ====================== assemblage ====================== */
 function buildAll(){
   buildForms(); buildPresets(); buildExamples(); buildEq(); startQuiz();
-  $("ea").value=S.ea; $("eb").value=S.eb;
   $("o-three").checked=S.three; $("o-zeros").checked=S.zeros; $("o-vertex").checked=S.vertex; $("o-y").checked=S.yint; $("o-ortho").checked=S.ortho;
   setView(S.view, true);
-  if($("ea").value||$("eb").value) runTest(); else { $("verdict").innerHTML=""; $("test-table").innerHTML=""; }
+  buildPaper();
   drawPlot();
 }
 function setView(v, quiet){
@@ -708,14 +862,16 @@ function wire(){
   for(const [id,key] of [["o-three","three"],["o-zeros","zeros"],["o-vertex","vertex"],["o-y","yint"],["o-ortho","ortho"]])
     $(id).onchange=e=>{ S[key]=e.target.checked; drawPlot(); save(); };
   $("xs").oninput=e=>{ S.x=Number(e.target.value); buildEval(); drawPlot(); save(); };
-  $("ea").oninput=runTest; $("eb").oninput=runTest;
-  $("presets").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
-    if(b.dataset.fill!==undefined) $("ea").value=b.dataset.fill; if(b.dataset.fillb!==undefined) $("eb").value=b.dataset.fillb; runTest(); };
-  $("exlist").onclick=e=>{ const b=e.target.closest("button[data-ex]"); if(!b) return; const ex=EXAMPLES[Number(b.dataset.ex)]; $("ea").value=ex.a; $("eb").value=ex.b; runTest(); };
-  for(const id of ["ea","eb"]) $(id).addEventListener("focus",e=>{ lastField=e.target; });
+  $("paper").addEventListener("input",correct);
+  $("paper").addEventListener("focusin",e=>{ if(e.target.matches("input")) lastField=e.target; });
+  $("presets").onclick=e=>{ const b=e.target.closest("button[data-start]"); if(!b) return;
+    S.lines[0]="f(x) = "+b.dataset.start; S.ex=-1; buildExamples(); buildPaper(); };
+  $("exlist").onclick=e=>{ const b=e.target.closest("button[data-ex]"); if(!b) return; S.ex=Number(b.dataset.ex); buildExamples(); loadLines(EXAMPLES[S.ex].lines); };
+  $("add-line").onclick=()=>{ if(S.lines.length<MAXL){ S.lines.push(""); buildPaper(); } };
+  $("rm-line").onclick=()=>{ if(S.lines.length>3){ S.lines.pop(); buildPaper(); } };
+  $("clear-all").onclick=()=>{ resetTesteur(); buildExamples(); buildPaper(); };
   $("keys").addEventListener("mousedown",e=>{ if(e.target.closest("button")) e.preventDefault(); });
-  $("keys").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
-    if(b.dataset.clear){ const el=lastField||$("ea"); el.value=""; el.focus(); runTest(); } else insertAtCaret(b.dataset.ins); };
+  $("keys").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; insertAtCaret(b.dataset.ins); };
   $("eq").onchange=()=>{ S.eq=$("eq").value; $("sol-out").innerHTML=""; $("hint-out").hidden=true; save(); };
   $("sol").oninput=()=>{ S.sol=$("sol").value; save(); };
   $("sol").addEventListener("keydown",e=>{ if(e.key==="Enter") checkSolutions(); });
@@ -730,7 +886,7 @@ let italBusy=false, italQueued=false;
 function italicize(){
   if(italBusy) return; italBusy=true; obs.disconnect();
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
-    const p=n.parentElement; if(!p||p.closest("script,style,option,textarea,input,i,canvas,title,select")) return NodeFilter.FILTER_REJECT;
+    const p=n.parentElement; if(!p||p.closest("script,style,option,textarea,input,i,canvas,title,select,svg,kbd")) return NodeFilter.FILTER_REJECT;
     MATH_RE.lastIndex=0; return MATH_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
   for(const n of nodes){
